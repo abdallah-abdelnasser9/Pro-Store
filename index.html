@@ -2665,6 +2665,45 @@ html[data-theme] .product-card .product-actions .order-btn:active{transform:scal
   html[data-theme] .product-card .product-actions .order-btn:active,
   html[data-theme] .product-card .product-actions .order-btn .order-arrow{transform:none!important;transition:none!important}
 }
+
+/* Hero WhatsApp CTA — matching animated activation button, both themes. */
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(115deg,#08796e 0%,#075985 48%,#1d4ed8 100%)!important;
+  background-size:180% 180%!important;
+  color:#fff!important;border:1px solid #ffffff38!important;
+  box-shadow:0 6px 18px #07598555,inset 0 1px 0 #ffffff30!important;
+  text-shadow:0 1px 2px #062f5240;
+  transition:transform .22s ease,box-shadow .25s ease,filter .25s ease;
+  animation:activationGradient 8s ease-in-out infinite;
+}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(110deg,transparent 33%,#ffffff28 49%,#ffffff12 53%,transparent 67%);
+  transform:translateX(-105%);animation:activationShine 7s ease-in-out infinite;
+}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa > *{position:relative;z-index:1}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa .icon{color:#fff!important;transition:transform .22s ease;}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:hover,
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:focus-visible{
+  filter:brightness(1.12);transform:translateY(-2px);
+  box-shadow:0 8px 24px #07598570,0 0 0 2px #5eead440!important;
+}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:hover .icon,
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:focus-visible .icon{transform:rotate(-8deg) scale(1.12)}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:active{transform:scale(.98);filter:brightness(1.04)}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa::before,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa .icon{animation:none!important;transition:none!important;transform:none!important}
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa::before{display:none}
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:hover,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:focus-visible,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:active,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:hover .icon,
+  html[data-theme] .hero .hero-buttons .btn.btn-light.js-wa:focus-visible .icon{transform:none!important}
+}
 </style>
 </head>
 <body>
