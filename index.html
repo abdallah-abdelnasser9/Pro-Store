@@ -2563,13 +2563,13 @@ html[data-theme=dark] .product-card--offer .plan-option--deal .plan-option-old{c
 @media(prefers-reduced-motion:reduce){.hero-art--featured .showcase-app--collection::after{animation:none!important}}
 
 
-/* Unified subscription options — Electric Lagoon (option 79), both themes. */
+/* Unified subscription options — Blue Obsidian (option 95), both themes. */
 :root{
-  --plan-unified-bg:radial-gradient(ellipse 90% 90% at 95% 100%,rgba(8,145,178,.8) 0%,rgba(8,145,178,0) 100%),linear-gradient(to top right,#0891B2 0%,#2563EB 100%);
+  --plan-unified-bg:radial-gradient(ellipse 100% 100% at 80% 0%,rgba(30,58,138,.75) 0%,rgba(30,58,138,0) 100%),linear-gradient(to top right,#081323 0%,#1E3A8A 100%);
   --plan-unified-ink:#fff;
   --plan-unified-price:#fff;
   --plan-unified-line:rgba(255,255,255,.15);
-  --plan-unified-active:#2563EB;
+  --plan-unified-active:#3B82F6;
 }
 html[data-theme] .product-card .plan-menu .plan-option{
   background:var(--plan-unified-bg);
@@ -2581,11 +2581,11 @@ html[data-theme] .product-card .plan-menu .plan-option{
 }
 html[data-theme] .product-card .plan-menu .plan-option:hover{
   border-color:#ffffff80;
-  box-shadow:inset 0 0 0 1px #ffffff38,0 4px 12px #2563eb35;
+  box-shadow:inset 0 0 0 1px #ffffff38,0 4px 12px #1e3a8a35;
 }
 html[data-theme] .product-card .plan-menu .plan-option.is-selected{
   border-color:#ffffffb3;
-  box-shadow:inset 0 0 0 1px #ffffff70,0 0 0 1px #2563eb,0 3px 10px #2563eb30;
+  box-shadow:inset 0 0 0 1px #ffffff70,0 0 0 1px #3b82f6,0 3px 10px #1e3a8a30;
 }
 html[data-theme] .product-card .plan-menu .plan-option:focus-visible{
   outline:2px solid var(--plan-unified-active);
@@ -2616,6 +2616,55 @@ html[data-theme] .product-card .plan-menu .plan-option .plan-option-old{
   opacity:1;
 }
 
+
+/* High-contrast activation CTA — luminous teal / sapphire, shared across themes. */
+html[data-theme] .product-card .product-actions .order-btn{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(115deg,#08796e 0%,#075985 48%,#1d4ed8 100%)!important;
+  background-size:180% 180%!important;
+  color:#fff!important;
+  border:1px solid #ffffff38;
+  box-shadow:0 5px 15px #07598545,inset 0 1px 0 #ffffff30!important;
+  text-shadow:0 1px 2px #062f5240;
+  transition:transform .22s ease,box-shadow .25s ease,filter .25s ease;
+  animation:activationGradient 8s ease-in-out infinite;
+}
+html[data-theme] .product-card .product-actions .order-btn::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(110deg,transparent 33%,#ffffff28 49%,#ffffff12 53%,transparent 67%);
+  transform:translateX(-105%);
+  animation:activationShine 7s ease-in-out infinite;
+}
+html[data-theme] .product-card .product-actions .order-btn > span{position:relative;z-index:1}
+html[data-theme] .product-card .product-actions .order-btn .icon{color:#fff!important}
+html[data-theme] .product-card .product-actions .order-btn .order-arrow{
+  background:#ffffff24!important;border:1px solid #ffffff30;
+  transition:transform .22s ease,background .22s ease;
+}
+html[data-theme] .product-card .product-actions .order-btn:hover,
+html[data-theme] .product-card .product-actions .order-btn:focus-visible{
+  filter:brightness(1.12);transform:translateY(-2px);
+  box-shadow:0 8px 20px #07598560,0 0 0 2px #5eead440!important;
+}
+html[data-theme] .product-card .product-actions .order-btn:hover .order-arrow,
+html[data-theme] .product-card .product-actions .order-btn:focus-visible .order-arrow{
+  transform:translateX(-3px);background:#ffffff38!important;
+}
+html[dir=ltr][data-theme] .product-card .product-actions .order-btn:hover .order-arrow,
+html[dir=ltr][data-theme] .product-card .product-actions .order-btn:focus-visible .order-arrow{transform:translateX(3px)}
+html[data-theme] .product-card .product-actions .order-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+html[data-theme] .product-card .product-actions .order-btn:active{transform:scale(.98);filter:brightness(1.04)}
+@keyframes activationGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes activationShine{0%,55%{transform:translateX(-105%)}78%,100%{transform:translateX(105%)}}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] .product-card .product-actions .order-btn,
+  html[data-theme] .product-card .product-actions .order-btn::before{animation:none!important;transition:none!important}
+  html[data-theme] .product-card .product-actions .order-btn::before{display:none}
+  html[data-theme] .product-card .product-actions .order-btn:hover,
+  html[data-theme] .product-card .product-actions .order-btn:focus-visible,
+  html[data-theme] .product-card .product-actions .order-btn:active,
+  html[data-theme] .product-card .product-actions .order-btn .order-arrow{transform:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
