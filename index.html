@@ -2154,13 +2154,6 @@ html[lang=en] .plan-option-price small{font-family:var(--font-en)}
 .offer-banner-price{display:flex;align-items:center;gap:7px;white-space:nowrap;font:900 19px/1 var(--font-en);color:#0f7f67}
 .offer-old-price{text-decoration:line-through;color:#a98654;font:800 12px/1 var(--font-en)}
 html[data-theme=dark] .plan-option-old{color:#91a9ba}
-html[data-theme=dark] .offer-chip{background:linear-gradient(135deg,#4e3910,#6e4c0d);border-color:#9b7228;color:#ffe4a1}
-html[data-theme=dark] .offer-chip i{background:#ffcb57}
-html[data-theme=dark] .offer-banner{background:linear-gradient(135deg,#3a2c0b 0%,#4b360d 50%,#603f0a 100%);border-color:#8f6721;box-shadow:0 10px 26px rgba(0,0,0,.22)}
-html[data-theme=dark] .offer-banner-kicker{color:#ffd884}
-html[data-theme=dark] .offer-banner-title{color:#fff0c5}
-html[data-theme=dark] .offer-banner-price{color:#9dffd7}
-html[data-theme=dark] .offer-old-price{color:#d7b987}
 .price-on-request{padding:14px 12px;margin:0 0 13px;border-radius:12px;background:linear-gradient(110deg,#f2f7fc,#faf7ff);border:1px dashed #b0bed4;color:#5c7794;font-weight:900;font-size:12px;display:flex;justify-content:space-between;align-items:center}
 .product-card--priced .product-actions{margin-top:auto;gap:7px!important}
 .product-card--priced .cart-add{min-height:42px!important}
@@ -2480,14 +2473,12 @@ html[lang=en] .offer-banner-kicker{font-family:var(--font-en);letter-spacing:.4p
 .product-card[data-product="Duolingo Super"]{--deal-ink:#4b790e;--deal-accent:#75a91d;--deal-bg:#f5fce5;--deal-bg2:#e4f5bd;--deal-line:#c3dd8b;--deal-text:#375b0b;--deal-dark:#293a18;--deal-dark2:#3e5121;--deal-light:#d2f58b;}
 
 .product-card--offer{--deal-fg:var(--deal-ink,#9b5d00);--deal-copy:var(--deal-text,#6d4700);--deal-surface:var(--deal-bg,#fff8dd);--deal-surface2:var(--deal-bg2,#ffe5b1);--deal-border:var(--deal-line,#ffd67a)}
-html[data-theme=dark] .product-card--offer{--deal-fg:var(--deal-light,#ffe4a1);--deal-copy:var(--deal-light,#ffe4a1);--deal-surface:var(--deal-dark,#3a2c0b);--deal-surface2:var(--deal-dark2,#603f0a);--deal-border:var(--deal-accent,#8f6721)}
 .product-card--offer .product-head-top{flex-wrap:wrap;gap:6px}
 .product-card--offer .offer-chip{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--deal-surface),var(--deal-surface2));border:1px solid var(--deal-border);color:var(--deal-fg);font-size:11px;line-height:1.45;white-space:nowrap;box-shadow:none;padding:5px 9px}
 .product-card--offer .offer-chip i{background:var(--deal-accent,#ff9f1c);width:7px;height:7px;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--deal-accent,#ff9f1c) 22%,transparent);animation:dealPulse 1.8s ease-out 3}
 .product-card--offer .offer-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 12px;border:1px solid var(--deal-border);border-radius:15px;background:radial-gradient(ellipse at 100% 0%,var(--deal-surface2),transparent 76%),linear-gradient(135deg,var(--deal-surface),var(--deal-surface2));box-shadow:0 6px 17px color-mix(in srgb,var(--deal-accent,#ff9f1c) 12%,transparent);animation:dealEnter .4s ease-out both;transition:box-shadow .25s,border-color .25s}
 .product-card--offer .offer-banner::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--deal-accent,#ff9f1c);z-index:-1}
 .product-card--offer .offer-banner::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 20%,#ffffff75 48%,transparent 74%);transform:translateX(-130%);animation:dealShine 3.3s ease-in-out 3;animation-delay:.5s}
-html[data-theme=dark] .product-card--offer .offer-banner::after{background:linear-gradient(115deg,transparent 20%,#ffffff16 48%,transparent 74%)}
 .product-card--offer .offer-banner-copy{display:flex;gap:7px;min-width:0;align-items:flex-start}
 .product-card--offer .offer-banner-kicker{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;color:var(--deal-fg);font-size:11px;line-height:1.4;font-weight:900}
 .product-card--offer .offer-banner-kicker::before{content:'✦';color:var(--deal-fg);font-size:12px}
@@ -2501,6 +2492,13 @@ html[lang=en] .product-card--offer .offer-old-price{font-family:var(--font-en)}
 .product-card--offer .plan-option--deal.is-selected{background:linear-gradient(135deg,var(--deal-surface),var(--deal-surface2));border-color:var(--deal-accent);color:var(--deal-copy);box-shadow:0 0 0 1px color-mix(in srgb,var(--deal-accent) 15%,transparent)}
 .product-card--offer .plan-option--deal .plan-option-price{color:var(--deal-fg)}
 .product-card--offer .plan-option--deal .plan-option-old{color:var(--deal-copy);opacity:.8}
+/* Keep discount plans and their original colors consistent in both themes. */
+html[data-theme=dark] .product-card--offer .plan-option--deal{background:#f9fbfe;border-color:var(--deal-border);color:#3f5264}
+html[data-theme=dark] .product-card--offer .plan-option--deal:hover{background:#f2faff;border-color:#91b7c8}
+html[data-theme=dark] .product-card--offer .plan-option--deal.is-selected{background:linear-gradient(135deg,var(--deal-surface),var(--deal-surface2));border-color:var(--deal-accent);color:var(--deal-copy);box-shadow:0 0 0 1px color-mix(in srgb,var(--deal-accent) 15%,transparent)}
+html[data-theme=dark] .product-card--offer .plan-option--deal .plan-option-price{color:var(--deal-fg)}
+html[data-theme=dark] .product-card--offer .plan-option--deal .plan-option-old{color:var(--deal-copy);opacity:.8}
+
 @keyframes dealShine{0%,35%{transform:translateX(-130%)}75%,100%{transform:translateX(130%)}}
 @keyframes dealPulse{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--deal-accent,#ff9f1c) 25%,transparent)}60%{box-shadow:0 0 0 6px transparent}}
 @keyframes dealEnter{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
