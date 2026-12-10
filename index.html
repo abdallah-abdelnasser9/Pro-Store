@@ -2562,6 +2562,60 @@ html[data-theme=dark] .product-card--offer .plan-option--deal .plan-option-old{c
 @media(max-width:350px){.hero-art--featured .showcase-app--collection b{font-size:7px!important}}
 @media(prefers-reduced-motion:reduce){.hero-art--featured .showcase-app--collection::after{animation:none!important}}
 
+
+/* Unified subscription options — Electric Lagoon (option 79), both themes. */
+:root{
+  --plan-unified-bg:radial-gradient(ellipse 90% 90% at 95% 100%,rgba(8,145,178,.8) 0%,rgba(8,145,178,0) 100%),linear-gradient(to top right,#0891B2 0%,#2563EB 100%);
+  --plan-unified-ink:#fff;
+  --plan-unified-price:#fff;
+  --plan-unified-line:rgba(255,255,255,.15);
+  --plan-unified-active:#2563EB;
+}
+html[data-theme] .product-card .plan-menu .plan-option{
+  background:var(--plan-unified-bg);
+  color:var(--plan-unified-ink);
+  border:1px solid var(--plan-unified-line);
+  box-shadow:inset 0 1px 0 #ffffff20,0 2px 5px #163e8514;
+  border-radius:13px;
+  text-shadow:0 1px 2px #082c5b70;
+}
+html[data-theme] .product-card .plan-menu .plan-option:hover{
+  border-color:#ffffff80;
+  box-shadow:inset 0 0 0 1px #ffffff38,0 4px 12px #2563eb35;
+}
+html[data-theme] .product-card .plan-menu .plan-option.is-selected{
+  border-color:#ffffffb3;
+  box-shadow:inset 0 0 0 1px #ffffff70,0 0 0 1px #2563eb,0 3px 10px #2563eb30;
+}
+html[data-theme] .product-card .plan-menu .plan-option:focus-visible{
+  outline:2px solid var(--plan-unified-active);
+  outline-offset:3px;
+}
+html[data-theme] .product-card .plan-menu .plan-option .plan-radio{
+  border:1.7px solid #fff;
+  background:transparent;
+  box-shadow:none;
+}
+html[data-theme] .product-card .plan-menu .plan-option.is-selected .plan-radio{
+  border-color:#fff;
+  background:transparent;
+  box-shadow:none;
+}
+html[data-theme] .product-card .plan-menu .plan-option.is-selected .plan-radio::after{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#fff;
+}
+html[data-theme] .product-card .plan-menu .plan-option .plan-option-price{
+  color:var(--plan-unified-price)!important;
+}
+html[data-theme] .product-card .plan-menu .plan-option .plan-option-old{
+  color:#fff;
+  opacity:1;
+}
+
 </style>
 </head>
 <body>
