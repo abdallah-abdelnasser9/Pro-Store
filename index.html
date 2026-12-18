@@ -1944,7 +1944,7 @@ const posters={"chatgptplus": "data:image/webp;base64,UklGRmY6AABXRUJQVlA4IFo6AA
 <script>
 // The featured list is editorial. Populate bestSellers with confirmed product IDs in sales order.
 const bestSellers = [];
-const featured = ['chatgptbusiness','uptodate','chatgptplus','microsoft365'];
+const featured = ['chatgptbusiness','uptodate','chatgptplus','canva'];
 // These are fixed promotional prices for each pair, independent of standalone plan prices.
 const bundles = [
  {id:'canva-chat',name:['باقة التصميم والذكاء الاصطناعي','Design & AI'],price:750,originalPrice:950,partners:['chatgptbusiness','chatgptplus']},
@@ -2020,14 +2020,17 @@ function results(){
   if(cat!=='all'&&p.cat!==cat)continue;
   const fields=index.get(p.id);
   if(text&&!fields.some(s=>s.includes(text))&&!words.every(w=>fields.some(s=>s.includes(w))))continue;
-  const eligible=p.plans.map((q,i)=>i).filter(i=>{
+  // ChatGPT Plus always advertises its private-account option on the product card.
+  // Other products continue to use the lowest eligible subscription price.
+  const cardPlanIndexes=p.id==='chatgptplus'?[0]:p.plans.map((q,i)=>i);
+  const eligible=cardPlanIndexes.filter(i=>{
    const v=p.plans[i].price;
    return range==='all'||(range==='low'&&v<=300)||(range==='mid'&&v>300&&v<=600)||(range==='high'&&v>600)||(range==='deal'&&discount(p.plans[i])>0)
   });
   if(!eligible.length)continue;
   const fallback=eligible.reduce((a,b)=>p.plans[a].price<=p.plans[b].price?a:b);
-  // ChatGPT Plus should feature its second subscription option on the product card.
-  const i=p.id==='chatgptplus' && p.plans.length>1 && eligible.includes(1) ? 1 : fallback;
+  // ChatGPT Plus card shows the private account price (550 EGP); all other cards show the lowest eligible price.
+  const i=p.id==='chatgptplus' ? 0 : fallback;
   rows.push({p,i,q:p.plans[i]});
  }
  if(sort==='priceUp')rows.sort((a,b)=>a.q.price-b.q.price);
@@ -2171,7 +2174,7 @@ function card(p,i=choices[p.id],isPick=false){
 }
 function picks(){
  const ids=[...new Set(bestSellers.filter(id=>product(id)))];
- return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
+ return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=p.id==='chatgptplus'?0:p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
 }
 function bundleCard(b){
  const partner=b.partners[0];
@@ -2315,7 +2318,7 @@ function render(){
  <div class="trust"><span>${icon('shield')}${t('ضمان طول المدة','Full guarantee')}</span><span>${icon('bolt')}${t('تفعيل سريع','Fast setup')}</span><span>${icon('people')}<bdi>500+</bdi>${t('عميل','customers')}</span></div>
  </div>${cosmos()}</div></section>
  ${movingItems()}
- <section class="wrap block" id="featured"><div class="heading"><h2>${t(bestSellers.some(id=>product(id))?'الأكثر مبيعًا':'اختياراتنا ليك',bestSellers.some(id=>product(id))?'Best sellers':'Our top picks')}</h2><a href="#products" class="textLink">${t('كل الاشتراكات','View all subscriptions')}</a></div>
+ <section class="wrap block" id="featured"><div class="heading"><h2>${t(bestSellers.some(id=>product(id))?'الأكثر مبيعًا':'اشتراكات تستحق التجربة',bestSellers.some(id=>product(id))?'Best sellers':'Subscriptions worth trying')}</h2><a href="#products" class="textLink">${t('كل الاشتراكات','View all subscriptions')}</a></div>
  <div class="cards" id="picks">${picks()}</div></section>
  <section class="wrap block" id="collections"><div class="heading"><h2>${t('تصفّح حسب القسم','Browse categories')}</h2></div><div class="cats">${catButtons(false)}</div></section>
  <section class="wrap block" id="offers"><div class="heading"><h2>${t('عروض وباقات','Special offers')}</h2><button class="textLink" ${action('deals')}>${t('كل الخصومات','All discounts')}</button></div>
