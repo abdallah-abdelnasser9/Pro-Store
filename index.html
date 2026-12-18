@@ -2398,9 +2398,9 @@ function render(){
  <section class="wrap block" id="featured"><div class="heading"><h2>${t(bestSellers.some(id=>product(id))?'الأكثر مبيعًا':'اشتراكات تستحق التجربة',bestSellers.some(id=>product(id))?'Best sellers':'Subscriptions worth trying')}</h2><a href="#products" class="textLink">${t('كل الاشتراكات','View all subscriptions')}</a></div>
  <div class="cards" id="picks">${picks()}</div></section>
  <section class="wrap block" id="collections"><div class="heading"><h2>${t('تصفّح حسب القسم','Browse categories')}</h2></div><div class="cats">${catButtons(false)}</div></section>
+ <section class="wrap block" id="products"><div class="heading"><h2>${t('كل الاشتراكات','All subscriptions')}</h2><button class="textLink" ${action('compare')}>${icon('compare')}${t('قارن الباقات','Compare plans')}</button></div>${catalog()}</section>
  <section class="wrap block" id="offers"><div class="heading"><h2>${t('عروض وباقات','Special offers')}</h2><button class="textLink" ${action('deals')}>${t('كل الخصومات','All discounts')}</button></div>
  <div class="bundles">${bundles.map(bundleCard).join('')}</div><p class="fine">${t('كل عرض يشمل اشتراك Canva Pro حسب المدة الموضحة. السعر المشطوب هو سعر العرض السابق.','Each bundle includes the Canva Pro duration shown. The crossed-out price is the previous bundle price.')}</p></section>
- <section class="wrap block" id="products"><div class="heading"><h2>${t('كل الاشتراكات','All subscriptions')}</h2><button class="textLink" ${action('compare')}>${icon('compare')}${t('قارن الباقات','Compare plans')}</button></div>${catalog()}</section>
  <section class="block" id="website-studio">${studioView()}</section>
  <section class="wrap block faq" id="faq"><div><h2>${t('الأسئلة الشائعة','Common questions')}</h2>${wa(general(),t('عندك سؤال تاني؟','Ask another question'),'textLink')}</div>
  <div>${questions().map(([q,a])=>`<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div></section>`;
@@ -2566,7 +2566,7 @@ function resetFilters(next='all',price='all'){
  $('sort').value=sort;$('range').value=range;$('searchInput').value='';
  updateGrid();const chosen=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=chosen.offsetLeft-($('chips').clientWidth-chosen.offsetWidth)/2;
 }
-const sectionIDs=['home','featured','collections','offers','products','website-studio','faq'];
+const sectionIDs=['home','featured','collections','products','offers','website-studio','faq'];
 function positionUI(){
  const root=document.documentElement;
  const max=root.scrollHeight-window.innerHeight;
