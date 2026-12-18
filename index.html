@@ -178,6 +178,10 @@ p{color:var(--muted)}
 .dock,.tools .menu{display:none}
 #float{position:fixed;bottom:23px;inset-inline-end:20px;z-index:20;visibility:hidden;opacity:0;transition:opacity .18s}
 #float.visible{visibility:visible;opacity:1}
+#stickyWa{position:fixed;left:22px;bottom:24px;z-index:28}
+#stickyWa .sticky-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border-radius:999px;background:#20c66b;color:#fff;font-weight:750;font-size:.94rem;box-shadow:0 8px 26px #071b2d35;border:1px solid #ffffff55;white-space:nowrap}
+#stickyWa .sticky-wa .ico{width:21px;height:21px}
+#stickyWa .sticky-wa:hover{filter:brightness(1.06);translate:0 -2px}
 .top{width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:50%;box-shadow:0 5px 24px #081a3b26}
 /* Hero */
 .hero{background:radial-gradient(ellipse 50% 110% at 15% 80%,#12677975,transparent 72%),radial-gradient(ellipse 44% 100% at 45% 14%,#494b916b,transparent 80%),linear-gradient(118deg,#091a32,#132649 60%,#0c182f);color:white;overflow:hidden;position:relative}
@@ -278,6 +282,8 @@ p{color:var(--muted)}
 .price del{font-size:.86rem;color:var(--muted)}
 .buy{gap:8px;margin-top:13px}
 .buy .btn{flex:1;min-height:43px;padding-inline:4px}
+.buy .wa-mini{flex:0 0 auto;min-height:38px;padding:6px 10px;font-size:.82rem;gap:5px;border-radius:10px}
+.buy .wa-mini .ico{width:16px;height:16px}
 .basket{background:var(--primary);color:var(--inverse);height:43px;width:45px}
 .basket.selected{background:var(--tone);color:var(--accent)}
 .cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
@@ -556,6 +562,8 @@ dialog.menu{width:min(400px,95vw)}
  .dock .count{top:0;inset-inline-end:calc(50% - 24px);font-size:.75rem;min-width:17px;line-height:1.45}
  .dock .cart{color:var(--accent)}
  #float{top:12px;bottom:auto;inset-inline-end:139px;z-index:35}
+ #stickyWa{left:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+ #stickyWa .sticky-wa{min-height:44px;padding:0 14px;font-size:.86rem}
  .top{width:36px;height:36px;background:#ffffff16;color:white;border-color:#ffffff29;box-shadow:none}
  #notice.show{bottom:calc(84px + env(safe-area-inset-bottom))}
  dialog,dialog.compare{margin:auto auto 0;width:100%;max-height:90dvh;border-radius:21px 21px 0 0}
@@ -868,6 +876,7 @@ dialog.menu{width:min(400px,95vw)}
 <footer id="foot"></footer>
 <nav class="dock" id="dock"></nav>
 <div id="float"></div>
+<div id="stickyWa"></div>
 <div id="notice" role="status" aria-live="polite"></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <noscript>فعّل جافاسكريبت لعرض الباقات، أو تواصل معانا على <a href="https://wa.me/201273454584">WhatsApp</a>. Enable JavaScript to browse the store.</noscript>
@@ -1080,7 +1089,8 @@ const products=[
       "google ai pro"
     ],
     "id": "googleaipro",
-    "inquiry": true
+    "inquiry": true,
+    "outOfStock": true
   },
   {
     "name": "Autodesk",
@@ -2025,6 +2035,7 @@ function navigation(){
  </div></div>`;
  $('dock').innerHTML=`<a href="#home">${icon('home')}${t('الرئيسية','Home')}</a><a href="#products">${icon('search')}${t('المنتجات','Shop')}</a>${statBtn('saved','heart',saved.size,true)}${statBtn('compare','compare',compare.size,true)}${statBtn('cart','bag',cartCount(),true)}`;
  $('float').innerHTML=`<a class="top" href="#home" ${label(t('الرجوع للأعلى','Back to top'))}>${icon('up')}</a>`;
+ $('stickyWa').innerHTML=wa(general(),t('تواصل معنا','WhatsApp'),'sticky-wa');
  positionUI()
 }
 function price(q){
@@ -2037,17 +2048,16 @@ function toggle(id,which,i=choices[id]){
 }
 function card(p,i=choices[p.id],isPick=false){
  const id=p.id,q=p.plans[i],off=discount(q),inCart=cart.has(id)&&choices[id]===i;
- const copy=p.inquiry?t('استفسر','Inquire'):p.plans.length>1?t('عرض الباقات','View plans'):t('عرض التفاصيل','Quick view');
- const badge=p.inquiry?t('استفسار فقط','Inquiry only'):off?t('خصم ','Save ')+off+'%':'';
+ const copy=p.plans.length>1?t('عرض الباقات','View plans'):t('عرض التفاصيل','Quick view');
+ const badge=p.outOfStock?t('نفد المخزون','Out of stock'):p.inquiry?t('استفسار فقط','Inquiry only'):off?t('خصم ','Save ')+off+'%':'';
  return `<article class="card" data-product="${id}">
-  <button class="visual" ${action('quick',id)} data-i="${i}" ${label(t('عرض سريع','Quick view')+' '+p.name)}>${cover(p,isPick)}${badge?`<span class="sale">${badge}</span>`:''}</button>
+  <div class="visual">${cover(p,isPick)}${badge?`<span class="sale">${badge}</span>`:''}</div>
   ${toggle(id,'fav')}
   <div class="details"><div class="ident"><span>${categories[lang][p.cat]}</span>${toggle(id,'versus',i)}</div>
-  <h3 dir="ltr"><button ${action('quick',id)} data-i="${i}">${html(p.name)}</button></h3>
+  <h3 dir="ltr">${html(p.name)}</h3>
   <p class="planline">${html(q[lang])}</p>
   ${price(q)}
-  <div class="buy"><button class="btn soft" ${action('quick',id)} data-i="${i}">${copy}</button>
-  ${p.inquiry?'':`<button class="basket ${inCart?'selected':''}" ${action(inCart?'cart':'add',id)} data-i="${i}" ${label((inCart?t('افتح السلة','Open cart'):t('أضف للسلة','Add to cart'))+' '+p.name)}>${icon(inCart?'check':'bag')}</button>`}</div></div></article>`
+  <div class="buy">${p.outOfStock?wa(inquiry(),t('لإخبارك عند توفره تواصل معنا','Contact us to be notified when available'),'btn wa'):p.inquiry?wa(inquiry(),t('اسأل عن التفعيل','Ask about activation')):`<button class="btn soft" ${action('quick',id)} data-i="${i}">${copy}</button>${wa(orderMessage([[id,i]]),t('للاشتراك','Subscribe'),'btn wa wa-mini')}`}</div></div></article>`
 }
 function picks(){
  const ids=[...new Set(bestSellers.filter(id=>product(id)))];
@@ -2238,7 +2248,7 @@ function notify(message){
  area.textContent=message;area.classList.add('show');
  toastTimer=setTimeout(()=>area.classList.remove('show'),2450)
 }
-const inquiry=()=>t('أهلًا، هل متاح تفعيل Gemini Pro بنفسي على حسابي من غير مشاركة كلمة السر أو رمز التحقق؟','Can I activate Gemini Pro on my account myself without sharing my password or verification codes?');
+const inquiry=()=>t('أهلًا، من فضلك بلغني على واتساب عند توفر Gemini Pro مرة أخرى.','Hi, please notify me on WhatsApp when Gemini Pro becomes available again.');
 function buyBtn(id,i=choices[id]){
  if(product(id).inquiry)return wa(inquiry(),t('اسأل عن التفعيل','Ask about activation'));
  const added=cart.has(id)&&choices[id]===i;
