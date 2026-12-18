@@ -858,7 +858,116 @@ dialog.menu{width:min(400px,95vw)}
  @media(hover:hover){.showcase:hover .sampleArt{scale:1.045}}
 }
 
+
+
+
 </style>
+<style id="ps-ticker-fix">
+#ps-subscription-marquee{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important;padding:17px 0!important;border-block:1px solid #2b5c91!important;background:linear-gradient(105deg,#071b38 0%,#0b2b52 48%,#103d70 100%)!important;direction:ltr!important;box-shadow:inset 0 1px #ffffff12,inset 0 -1px #ffffff12!important}
+#ps-subscription-marquee:before,#ps-subscription-marquee:after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:56px;pointer-events:none}
+#ps-subscription-marquee:before{left:0;background:linear-gradient(90deg,#071b38,transparent)}
+#ps-subscription-marquee:after{right:0;background:linear-gradient(270deg,#103d70,transparent)}
+#ps-subscription-marquee .ps-ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;max-width:none!important;direction:ltr!important;will-change:transform!important;animation:psTickerTravel 75s linear infinite!important}
+#ps-subscription-marquee .ps-ticker-group{display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;align-items:center!important;gap:13px!important;width:max-content!important;padding-right:13px!important}
+#ps-subscription-marquee .ps-ticker-item{appearance:none!important;-webkit-appearance:none!important;cursor:pointer!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:10px!important;white-space:nowrap!important;padding:9px 16px!important;border:1px solid #8bb9e34a!important;border-radius:13px!important;background:linear-gradient(145deg,#174779 0%,#12365f 100%)!important;color:#f4f8ff!important;font:650 .9rem/1.2 inherit!important;box-shadow:0 5px 16px #020d1d55,inset 0 1px #ffffff20!important;transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
+#ps-subscription-marquee .ps-ticker-item:hover,#ps-subscription-marquee .ps-ticker-item:focus-visible{transform:translateY(-2px)!important;border-color:#a9d9ff!important;background:linear-gradient(145deg,#205b91,#174574)!important;outline:2px solid #9bd5ff!important;outline-offset:2px!important}
+#ps-subscription-marquee .ps-ticker-item .tile{display:inline-flex!important;position:relative!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:9px!important;box-shadow:0 2px 8px #0004!important}
+#ps-subscription-marquee .ps-ticker-item .tile img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#ps-subscription-marquee .ps-ticker-item .tile svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important}
+#ps-subscription-marquee .ps-ticker-item .tile b{font-size:10px!important}
+#ps-subscription-marquee .ps-ticker-arrow{font-size:.78rem!important;color:#9bcfff!important;opacity:.8!important;margin-inline-start:2px!important}
+@keyframes psTickerTravel{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+@media(max-width:600px){#ps-subscription-marquee{padding:12px 0!important}#ps-subscription-marquee .ps-ticker-group{gap:9px!important;padding-right:9px!important}#ps-subscription-marquee .ps-ticker-item{font-size:.82rem!important;padding:8px 12px!important}}
+@media(hover:hover){#ps-subscription-marquee:hover .ps-ticker-track{animation-play-state:paused!important}}
+@media(prefers-reduced-motion:reduce){#ps-subscription-marquee .ps-ticker-track{animation:none!important;transform:none!important}}
+</style>
+
+<style id="pro-store-polish-motion">
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  body { animation: psPageIn .55s ease-out both; }
+  @keyframes psPageIn { from { opacity:.82 } to { opacity:1 } }
+
+  /* Product cards: subtle entrance and lift */
+  .cards .card, #picks .card {
+    animation: psCardIn .65s cubic-bezier(.2,.7,.25,1) both;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .cards .card:nth-child(2), #picks .card:nth-child(2) { animation-delay:.06s; }
+  .cards .card:nth-child(3), #picks .card:nth-child(3) { animation-delay:.12s; }
+  .cards .card:nth-child(4), #picks .card:nth-child(4) { animation-delay:.18s; }
+  .cards .card:nth-child(5), #picks .card:nth-child(5) { animation-delay:.24s; }
+  .cards .card:nth-child(6), #picks .card:nth-child(6) { animation-delay:.30s; }
+  @keyframes psCardIn { from { opacity:0; transform:translateY(18px) scale(.985) } to { opacity:1; transform:translateY(0) scale(1) } }
+  @media (hover:hover) {
+    .cards .card:hover, #picks .card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 18px 42px rgba(14,42,78,.14);
+      border-color:rgba(70,145,220,.42);
+    }
+    .cards .cover img, #picks .cover img { transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+    .cards .card:hover .cover img, #picks .card:hover .cover img { transform:scale(1.045); }
+  }
+
+  /* Buttons and interactive controls */
+  .btn, button, .cats button, .ps-ticker-item {
+    transition:transform .2s ease, box-shadow .2s ease, filter .2s ease, background-color .2s ease;
+  }
+  .btn:active, button:active { transform:scale(.975); }
+  .btn:not(:disabled):hover { filter:brightness(1.055); box-shadow:0 8px 22px rgba(20,65,115,.14); }
+  .hero .btn { animation:psButtonIn .55s .18s ease both; }
+  @keyframes psButtonIn { from { opacity:0; transform:translateY(9px) } to { opacity:1; transform:translateY(0) } }
+
+  /* Ambient movement in the hero background */
+  .hero { isolation:isolate; }
+  .hero:before { animation:psAmbient 13s ease-in-out infinite alternate; transform-origin:center; }
+  @keyframes psAmbient { from { transform:translate3d(-1%,0,0) scale(1) } to { transform:translate3d(1.5%,1%,0) scale(1.045) } }
+
+  /* Category controls get a restrained hover response */
+  .cats button:hover { transform:translateY(-3px); }
+  #ps-subscription-marquee .ps-ticker-item:hover { transform:translateY(-3px) scale(1.025)!important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+</style>
+
+
+<style id="pro-store-extra-motion">
+@media (prefers-reduced-motion: no-preference) {
+  /* Fine progress indicator and section reveal */
+  #ps-reading-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#35c5ff,#547dff,#9b6cff);box-shadow:0 0 12px #4b9dff88;pointer-events:none;transition:width .08s linear}
+  .ps-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1)}
+  .ps-reveal.ps-visible{opacity:1;transform:translateY(0)}
+  /* Navigation polish */
+  #nav .navlinks a{position:relative;transition:color .22s ease,transform .22s ease}
+  #nav .navlinks a:after{content:"";position:absolute;left:50%;right:50%;bottom:-7px;height:2px;border-radius:9px;background:linear-gradient(90deg,#38c7ff,#8b7bff);transition:left .25s ease,right .25s ease}
+  #nav .navlinks a:hover{transform:translateY(-2px)}
+  #nav .navlinks a:hover:after{left:0;right:0}
+  /* Soft glow on main calls to action */
+  .heroBtns .btn,.buy .btn,.dlgActions .btn{position:relative;isolation:isolate;overflow:hidden}
+  .heroBtns .btn:before,.buy .btn:before,.dlgActions .btn:before{content:"";position:absolute;inset:-40% auto -40% -65%;width:38%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);transition:left .65s ease;z-index:-1}
+  .heroBtns .btn:hover:before,.buy .btn:hover:before,.dlgActions .btn:hover:before{left:130%}
+  /* Product logo and image micro-interactions */
+  .card .cover,.card .visual{overflow:hidden}
+  .card .cover img,.card .visual img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+  .card:hover .cover img,.card:hover .visual img{transform:scale(1.055);filter:saturate(1.08)}
+  /* Offer cards float gently, without shifting layout */
+  .bundles .bundle{transition:transform .3s ease,box-shadow .3s ease}
+  .bundles .bundle:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(16,49,91,.15)}
+  /* FAQ disclosure motion */
+  .faq details{transition:border-color .25s ease,background .25s ease}
+  .faq details[open]{border-color:#5b9fe6;background:color-mix(in srgb,#4a9ce8 5%,transparent)}
+  .faq details summary{cursor:pointer}
+  .faq details summary::marker{color:#4c9ce8}
+  /* Sticky WhatsApp attention pulse, subtle */
+  .wa-float,.whatsapp-float,.floating-wa{animation:psWaPulse 3.8s ease-in-out infinite}
+  @keyframes psWaPulse{0%,82%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}90%{box-shadow:0 0 0 9px rgba(37,211,102,.13)}}
+}
+@media(prefers-reduced-motion:reduce){.ps-reveal{opacity:1;transform:none}}
+</style>
+
 </head>
 <body id="home">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -1901,7 +2010,7 @@ function persist(){
  put('plan-choice-v1',JSON.stringify(Object.fromEntries(products.map(p=>[p.name,choices[p.id]]))));
  put('saved-v1',JSON.stringify([...saved]));put('compare-v1',JSON.stringify([...compare]));
 }
-let query='',cat='all',sort='featured',range='all',limit=12,studio=0;
+let query='',cat='all',sort='featured',range='all',studio=0;
 const norm=s=>String(s).toLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ڤ/g,'ف').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9\u0621-\u064A]/g,'');
 const index=new Map(products.map(p=>[p.id,[p.name,...p.aliases,p.description.ar,p.description.en,categories.ar[p.cat],categories.en[p.cat],...p.plans.flatMap(q=>[q.ar,q.en])].map(norm)]));
 function results(){
@@ -1917,7 +2026,8 @@ function results(){
   });
   if(!eligible.length)continue;
   const fallback=eligible.reduce((a,b)=>p.plans[a].price<=p.plans[b].price?a:b);
-  const i=eligible.includes(choices[p.id])?choices[p.id]:fallback;
+  // ChatGPT Plus should feature its second subscription option on the product card.
+  const i=p.id==='chatgptplus' && p.plans.length>1 && eligible.includes(1) ? 1 : fallback;
   rows.push({p,i,q:p.plans[i]});
  }
  if(sort==='priceUp')rows.sort((a,b)=>a.q.price-b.q.price);
@@ -2017,7 +2127,7 @@ function cosmos(){
  </svg>
  ${stars.map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;width:${d}px"></i>`).join('')}
  ${heroBrands.map(id=>`<button class="brandSpot" data-logo="${id}" ${action('quick',id)} ${label(product(id).name)}>${heroLogo(id)}</button>`).join('')}
- <button class="motionControl" ${action('motion')} ${label(motionLabel())}>${icon(paused?'play':'pause')}</button></div>`
+ </div>`
 }
 const navSections=()=>[['home',t('الرئيسية','Home')],['products',t('الاشتراكات','Subscriptions')],['offers',t('العروض','Offers')],['website-studio',t('تصميم المواقع','Web design')],['faq',t('الأسئلة الشائعة','FAQ')]];
 const navLinks=()=>navSections().map(([id,name])=>`<a href="#${id}">${name}</a>`).join('');
@@ -2061,7 +2171,7 @@ function card(p,i=choices[p.id],isPick=false){
 }
 function picks(){
  const ids=[...new Set(bestSellers.filter(id=>product(id)))];
- return (ids.length?ids:featured).slice(0,4).map(id=>card(product(id),choices[id],true)).join('')
+ return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
 }
 function bundleCard(b){
  const partner=b.partners[0];
@@ -2096,11 +2206,10 @@ function catalog(){
 }
 function updateGrid(){
  const rows=results();
- if(rows.length-limit>0&&rows.length-limit<=4)limit=rows.length;
- $('result').textContent=t('عرض '+Math.min(rows.length,limit)+' من '+rows.length+' اشتراك','Showing '+Math.min(rows.length,limit)+' of '+rows.length+' subscriptions');
+ $('result').textContent=t('عرض '+rows.length+' اشتراك','Showing '+rows.length+' subscriptions');
  $('reset').hidden=!(query||cat!=='all'||range!=='all'||sort!=='featured');
- $('grid').innerHTML=rows.slice(0,limit).map(({p,i})=>card(p,i)).join('');
- $('more').innerHTML=rows.length>limit?`<button class="btn outline" ${action('more')}>${t('عرض المزيد','Show more')} (${rows.length-limit})${icon('down')}</button>`:rows.length?'':`<div class="empty">${icon('search')}<h3>${t('مفيش نتائج مطابقة','No matches found')}</h3><p>${t('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear your filters.')}</p><button class="btn" ${action('reset')}>${t('كل الاشتراكات','All subscriptions')}</button></div>`;
+ $('grid').innerHTML=rows.map(({p,i})=>card(p,i)).join('');
+ $('more').innerHTML=rows.length?'':`<div class="empty">${icon('search')}<h3>${t('مفيش نتائج مطابقة','No matches found')}</h3><p>${t('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear your filters.')}</p><button class="btn" ${action('reset')}>${t('كل الاشتراكات','All subscriptions')}</button></div>`;
  document.querySelectorAll('[data-action="filter"],[data-action="browse"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cat));
 }
 const studios=[
@@ -2191,6 +2300,10 @@ const questions=()=>[
  [t('التفعيل بياخد وقت قد إيه؟','How long does activation take?'),t('عادةً بنفعّل الاشتراك في دقايق بعد تأكيد الطلب. هنأكد لك الوقت والخطوات حسب الباقة اللي اخترتها.','Activation usually takes minutes after confirmation. We’ll confirm the steps and timing for your plan.')],
  [t('الدفع بيتم إزاي؟','How does payment work?'),t('كل الأسعار بالجنيه المصري. بنأكد التوفر والسعر وطريقة الدفع على واتساب قبل التفعيل. الموقع مبيخصمش منك أي مبلغ.','Prices are in Egyptian pounds. We confirm availability, price and payment details on WhatsApp before activation. The website takes no payments.')],
 ];
+function movingItems(){
+ const chips=products.map(p=>`<button type="button" class="ps-ticker-item" ${action('quick',p.id)} aria-label="${t('عرض تفاصيل ','View details for ')+html(p.name)}">${tile(p.id)}<bdi dir="auto">${html(p.name)}</bdi><span aria-hidden="true" class="ps-ticker-arrow">↗</span></button>`).join('');
+ return `<div id="ps-subscription-marquee" aria-label="${t('كل الاشتراكات','All subscriptions')}"><div class="ps-ticker-track"><div class="ps-ticker-group">${chips}</div><div class="ps-ticker-group" aria-hidden="true">${chips.replaceAll('data-action="quick"','data-action="quick" tabindex="-1"')}</div></div></div>`;
+}
 function render(){
  const ar=lang==='ar';document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=lang;
  document.title='Pro Store | '+t('اشتراكات رقمية بالجنيه المصري','Digital subscriptions in Egypt');
@@ -2201,6 +2314,7 @@ function render(){
  <div class="heroBtns"><a href="#products" class="btn mint">${icon('grid')}${t('تصفّح الاشتراكات','Browse plans')}</a>${wa(general(),t('كلّمنا على واتساب','WhatsApp us'),'btn glass')}</div>
  <div class="trust"><span>${icon('shield')}${t('ضمان طول المدة','Full guarantee')}</span><span>${icon('bolt')}${t('تفعيل سريع','Fast setup')}</span><span>${icon('people')}<bdi>500+</bdi>${t('عميل','customers')}</span></div>
  </div>${cosmos()}</div></section>
+ ${movingItems()}
  <section class="wrap block" id="featured"><div class="heading"><h2>${t(bestSellers.some(id=>product(id))?'الأكثر مبيعًا':'اختياراتنا ليك',bestSellers.some(id=>product(id))?'Best sellers':'Our top picks')}</h2><a href="#products" class="textLink">${t('كل الاشتراكات','View all subscriptions')}</a></div>
  <div class="cards" id="picks">${picks()}</div></section>
  <section class="wrap block" id="collections"><div class="heading"><h2>${t('تصفّح حسب القسم','Browse categories')}</h2></div><div class="cats">${catButtons(false)}</div></section>
@@ -2368,7 +2482,7 @@ function add(id,i){
  notify(t('اتضاف للسلة · ','Added to cart · ')+product(id).name)
 }
 function resetFilters(next='all',price='all'){
- cat=next;range=price;sort='featured';query='';limit=12;
+ cat=next;range=price;sort='featured';query='';
  $('sort').value=sort;$('range').value=range;$('searchInput').value='';
  updateGrid();const chosen=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=chosen.offsetLeft-($('chips').clientWidth-chosen.offsetWidth)/2;
 }
@@ -2395,14 +2509,14 @@ modal.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  if(e.target.id!=='searchInput')return;
- query=e.target.value;limit=12;updateGrid();
+ query=e.target.value;updateGrid();
  if($('products').getBoundingClientRect().top< -120)$('products').scrollIntoView({behavior:'instant'})
 });
 document.addEventListener('change',e=>{
  const {id,value}=e.target;
  if(id==='range'||id==='sort'){
   if(id==='range')range=value;else sort=value;
-  limit=12;updateGrid();$('products').scrollIntoView({behavior:'instant'});
+  updateGrid();$('products').scrollIntoView({behavior:'instant'});
  }
  if(id==='compareAdd'&&product(value)&&compare.size<3){compare.add(value);refresh()}
  if(id.startsWith('cp-'))setChoice(id.slice(3),Number(value))
@@ -2416,12 +2530,6 @@ document.addEventListener('click',e=>{
  switch(a){
  case 'back':{const back=previous;previous=null;openView(back.kind,back.id,back.i);break}
  case 'close':modal.close();break;
- case 'motion':{
-  paused=!paused;put('pause-motion',String(paused));
-  b.closest('.cosmos').dataset.paused=String(paused);
-  b.innerHTML=icon(paused?'play':'pause');
-  b.title=motionLabel();b.setAttribute('aria-label',motionLabel());break
- }
  case 'theme':{
   const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=theme;put('theme',theme);navigation();document.querySelector('[data-action="theme"]').focus({preventScroll:true});break
@@ -2462,19 +2570,30 @@ document.addEventListener('click',e=>{
  case 'addset':
   if(view?.kind==='bundle'&&view.id===id){addOffer(id,view.partner);refresh();openView('cart')}
   break;
- case 'filter':cat=id;limit=12;updateGrid();$('products').scrollIntoView({behavior:'instant'});break;
+ case 'filter':cat=id;updateGrid();$('products').scrollIntoView({behavior:'instant'});break;
  case 'browse':case 'deals':case 'reset':
   resetFilters(a==='browse'?id:'all',a==='deals'?'deal':'all');
   $('products').scrollIntoView();break;
- case 'more':{
-  const before=limit;limit+=12;updateGrid();
-  $('grid').children[before]?.querySelector('button').focus({preventScroll:true});break
- }
  case 'concept':studio=Number(id);$('website-studio').innerHTML=studioView();$('website-studio').querySelector('[aria-pressed=true]').focus({preventScroll:true});break;
  }
 });
 render();
 
 </script>
+
+<script id="pro-store-extra-motion-js">
+(()=>{
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar=document.createElement('div');bar.id='ps-reading-progress';document.body.appendChild(bar);
+  const update=()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0)+'%'};
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+  if(!reduce && 'IntersectionObserver' in window){
+    const targets=document.querySelectorAll('main section, body > section, .block, #featured, #collections, #offers, #products, #website-studio, #faq');
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ps-visible');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+    targets.forEach(el=>{if(!el.classList.contains('hero')){el.classList.add('ps-reveal');io.observe(el)}});
+  }
+})();
+</script>
+
 </body>
 </html>
