@@ -139,7 +139,7 @@ p{color:var(--muted)}
 .skip:focus{top:0}
 .wrap{width:min(1224px,90%);margin-inline:auto}
 .ico{width:21px;height:21px;flex-shrink:0}
-.btn,.textLink,.iconbtn,.utility,.basket,.meter,.lang,.toggle,.top{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn,.textLink,.iconbtn,.utility,.basket,.meter,.lang,.toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn{font-size:.94rem;line-height:1.5;text-align:center;min-height:46px;border-radius:12px;padding:10px 20px;background:var(--primary);color:var(--inverse);border:1px solid transparent}
 .btn .ico{width:19px;height:19px}
 .soft{color:var(--ink);background:var(--soft)}
@@ -176,13 +176,10 @@ p{color:var(--muted)}
 .tools .cart{background:#ffffff12;border:1px solid #ffffff26}
 .count{position:absolute;inset-inline-end:-3px;top:-3px;border-radius:15px;background:var(--mint);color:#0d2134;font-size:.75rem;line-height:1.55;min-width:19px;padding-inline:4px;font-weight:700}
 .dock,.tools .menu{display:none}
-#float{position:fixed;bottom:23px;inset-inline-end:20px;z-index:20;visibility:hidden;opacity:0;transition:opacity .18s}
-#float.visible{visibility:visible;opacity:1}
 #stickyWa{position:fixed;left:22px;bottom:24px;z-index:28}
 #stickyWa .sticky-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border-radius:999px;background:#20c66b;color:#fff;font-weight:750;font-size:.94rem;box-shadow:0 8px 26px #071b2d35;border:1px solid #ffffff55;white-space:nowrap}
 #stickyWa .sticky-wa .ico{width:21px;height:21px}
 #stickyWa .sticky-wa:hover{filter:brightness(1.06);translate:0 -2px}
-.top{width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:50%;box-shadow:0 5px 24px #081a3b26}
 /* Hero */
 .hero{background:radial-gradient(ellipse 50% 110% at 15% 80%,#12677975,transparent 72%),radial-gradient(ellipse 44% 100% at 45% 14%,#494b916b,transparent 80%),linear-gradient(118deg,#091a32,#132649 60%,#0c182f);color:white;overflow:hidden;position:relative}
 :root[dir=ltr] .hero{background:radial-gradient(ellipse 55% 120% at 80% 77%,#12677975,transparent 76%),radial-gradient(ellipse 45% 100% at 53% 10%,#494b916b,transparent 78%),linear-gradient(235deg,#091a32,#132649 60%,#0c182f)}
@@ -561,10 +558,8 @@ dialog.menu{width:min(400px,95vw)}
  .dock>a,.dock>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:auto;height:auto;min-height:49px;font-size:.75rem;line-height:1.4;font-weight:600;gap:5px}
  .dock .count{top:0;inset-inline-end:calc(50% - 24px);font-size:.75rem;min-width:17px;line-height:1.45}
  .dock .cart{color:var(--accent)}
- #float{top:12px;bottom:auto;inset-inline-end:139px;z-index:35}
  #stickyWa{left:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
  #stickyWa .sticky-wa{min-height:44px;padding:0 14px;font-size:.86rem}
- .top{width:36px;height:36px;background:#ffffff16;color:white;border-color:#ffffff29;box-shadow:none}
  #notice.show{bottom:calc(84px + env(safe-area-inset-bottom))}
  dialog,dialog.compare{margin:auto auto 0;width:100%;max-height:90dvh;border-radius:21px 21px 0 0}
  .dlgTitle{padding:11px 16px}
@@ -602,8 +597,6 @@ dialog.menu{width:min(400px,95vw)}
  .card .ident{gap:2px}
  .card .versus{width:30px}
  .tools .menu{width:32px}
- #float{inset-inline-end:120px}
- .top{width:31px;height:35px}
  .brand b{font-size:1.06rem}
  .brand svg{width:32px}
  .card .price{gap:4px}
@@ -621,12 +614,10 @@ dialog.menu{width:min(400px,95vw)}
  .visual .tile{margin-top:19px}
 }
 @media(max-width:330px){
- #float{display:none}
  .heroBtns .btn{padding-inline:6px}
  .copy h1{font-size:1.77rem}
 }
 @media(min-width:331px) and (max-width:420px){
- #float{inset-inline-start:calc(50% - 19px);inset-inline-end:auto}
 }
 @media(max-width:1100px){
  .bundle{grid-template-columns:minmax(0,1fr) 30%;--pad:18px}
@@ -754,7 +745,6 @@ dialog.menu{width:min(400px,95vw)}
  details[open] p,.show{animation:enter .24s ease-out}
  .choice[aria-pressed=true] .radio{animation:appear .21s ease-out}
  .radio{transition:border .17s ease}
- .top:hover .ico{translate:0 -2px}
  @media(max-width:740px){dialog[open]{animation-name:sheet}}
  @media(hover:hover) and (pointer:fine){
   .brandSpot:is(:hover,:focus-visible) .tile{animation-play-state:paused;scale:1.09;rotate:4deg}
@@ -862,17 +852,6 @@ dialog.menu{width:min(400px,95vw)}
 
 
 
-/* Remove the floating scroll-to-top control on desktop and mobile */
-#float,
-#float.visible,
-#float .top,
-a.top,
-button.top {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
 
 </style>
 <style id="ps-ticker-fix">
@@ -985,27 +964,6 @@ button.top {
 
 
 
-<style id="ps-final-remove-scroll-control">
-/* Remove the floating scroll-to-top control at every viewport size */
-#float,
-#float.visible,
-.top,
-button.top,
-a.top,
-[data-scroll-top],
-[aria-label*="scroll to top" i],
-[title*="scroll to top" i],
-[aria-label*="العودة للأعلى"],
-[title*="العودة للأعلى"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-/* Keep the mobile navigation and Favorites item visible */
-.dock { display: grid; }
-.dock .saved { display: flex !important; }
-</style>
 
 <meta name="twitter:title" content="Pro Store | كل اشتراكاتك الرقمية في مكان واحد">
 </head>
@@ -1145,7 +1103,7 @@ const products=[
         "ar": "3 سنين",
         "en": "3 years",
         "price": 350,
-        "originalPrice": 450
+        "originalPrice": 500
       },
       {
         "ar": "سنتين",
@@ -2069,8 +2027,7 @@ function results(){
   });
   if(!eligible.length)continue;
   const fallback=eligible.reduce((a,b)=>p.plans[a].price<=p.plans[b].price?a:b);
-  // ChatGPT Plus card shows the private account price (550 EGP); all other cards show the lowest eligible price.
-  const i=p.id==='chatgptplus' ? 0 : fallback;
+  const i=p.id==="canva" && eligible.includes(0) ? 0 : fallback;
   rows.push({p,i,q:p.plans[i]});
  }
  if(sort==='priceUp')rows.sort((a,b)=>a.q.price-b.q.price);
@@ -2213,7 +2170,7 @@ function card(p,i=choices[p.id],isPick=false){
 }
 function picks(){
  const ids=[...new Set(bestSellers.filter(id=>product(id)))];
- return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=p.id==='chatgptplus'?0:p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
+ return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=['chatgptplus','canva'].includes(p.id)?0:p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
 }
 function bundleCard(b){
  const partner=b.partners[0];
@@ -2641,29 +2598,6 @@ render();
 </script>
 
 
-<style id="ps-remove-scroll-up-final">
-  #float, #float *, .top, button.top, a.top,
-  [data-scroll-top], [data-action="scroll-top"],
-  [aria-label*="scroll to top" i], [title*="scroll to top" i],
-  [aria-label*="العودة للأعلى"], [title*="العودة للأعلى"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-</style>
-<script id="ps-remove-scroll-up-final-js">
-(() => {
-  const removeScrollUp = () => {
-    document.querySelectorAll(
-      '#float, .top, button.top, a.top, [data-scroll-top], [data-action="scroll-top"], [aria-label*="scroll to top" i], [title*="scroll to top" i], [aria-label*="العودة للأعلى"], [title*="العودة للأعلى"]'
-    ).forEach(el => el.remove());
-  };
-  removeScrollUp();
-  const observer = new MutationObserver(removeScrollUp);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
 
 </body>
 </html>
