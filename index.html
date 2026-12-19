@@ -482,7 +482,11 @@ dialog.menu{width:min(400px,95vw)}
  .cards .visual .tile{margin-top:10px}
 }
 @media(max-width:740px){
- :root{--head:62px;--round:16px}
+ :root{--head:62px;--round:16px;overflow:hidden;scroll-padding-top:0}
+ /* Keep document scrolling separate from the mobile store and its fixed navigation. */
+ #storeScroll{height:100vh;height:100dvh;overflow:auto;overscroll-behavior-y:contain;scroll-padding:calc(var(--head) + 16px) 0 calc(76px + env(safe-area-inset-bottom));scroll-behavior:inherit}
+ body:has(dialog[open]) #storeScroll{overflow:hidden}
+ #storeScroll .ps-reveal:not(.ps-visible){scroll-margin-top:22px}
  .wrap{width:calc(100% - 32px)}
  .brand b{font-size:1.18rem}
  .brand svg{width:36px;height:36px}
@@ -967,7 +971,7 @@ dialog.menu{width:min(400px,95vw)}
 
 <meta name="twitter:title" content="Pro Store | كل اشتراكاتك الرقمية في مكان واحد">
 </head>
-<body id="home">
+<body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
 <linearGradient id="gem" x1=".05" y1=".8" x2=".96" y2=".2"><stop stop-color="#31c0ff"/><stop offset=".33" stop-color="#3979f4"/><stop offset=".66" stop-color="#9b64ec"/><stop offset="1" stop-color="#fd7b9e"/></linearGradient>
@@ -978,9 +982,12 @@ dialog.menu{width:min(400px,95vw)}
 </g></symbol>
 </defs></svg>
 <a class="skip" href="#products">تخطَّ إلى الاشتراكات / Skip to subscriptions</a>
+<div id="storeScroll">
+<div id="home"></div>
 <header id="nav"></header>
 <main id="main"></main>
 <footer id="foot"></footer>
+</div>
 <nav class="dock" id="dock"></nav>
 <div id="stickyWa"></div>
 <div id="notice" role="status" aria-live="polite"></div>
@@ -2487,16 +2494,24 @@ function resetFilters(next='all',price='all'){
  updateGrid();const chosen=$('chips').querySelector('[aria-pressed=true]');$('chips').scrollLeft=chosen.offsetLeft-($('chips').clientWidth-chosen.offsetWidth)/2;
 }
 const sectionIDs=['home','featured','collections','products','offers','website-studio','faq'];
+const mobileLayout=matchMedia('(max-width:740px)');
+const storeScroller=()=>mobileLayout.matches?$('storeScroll'):document.scrollingElement;
 function positionUI(){
- const root=document.documentElement;
- const max=root.scrollHeight-window.innerHeight;
- const progress=max>0?Math.min(360,Math.max(0,window.scrollY/max*360)):0;
- $('nav').classList.toggle('scrolled',window.scrollY>20);
+ const root=storeScroller();
+ const max=root.scrollHeight-root.clientHeight;
+ const bar=$('ps-reading-progress');
+ if(bar)bar.style.width=(max>0?Math.min(100,Math.max(0,root.scrollTop/max*100)):0)+'%';
+ $('nav').classList.toggle('scrolled',root.scrollTop>20);
  const current=sectionIDs.filter(id=>$(id).getBoundingClientRect().top<=130).pop()||'home';
  document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
 }
 let ticking=false;
-window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{positionUI();ticking=false})}},{passive:true});
+function queuePosition(){
+ if(!ticking){ticking=true;requestAnimationFrame(()=>{positionUI();ticking=false})}
+}
+window.addEventListener('scroll',queuePosition,{passive:true});
+$('storeScroll').addEventListener('scroll',queuePosition,{passive:true});
+window.addEventListener('resize',queuePosition);
 modal.addEventListener('close',()=>{
  view=null;previous=null;
  if(opener&&!opener.isConnected&&opener.dataset.action){
@@ -2540,7 +2555,7 @@ document.addEventListener('click',e=>{
   const section=[...document.querySelectorAll('main>section')].filter(s=>s.getBoundingClientRect().top<=118).pop();
   const top=section?.getBoundingClientRect().top;
   lang=t('en','ar');put('language',lang);render();
-  if(section?.id&&window.scrollY>20)window.scrollBy({top:$(section.id).getBoundingClientRect().top-top,behavior:'instant'});
+  if(section?.id&&storeScroller().scrollTop>20)storeScroller().scrollBy({top:$(section.id).getBoundingClientRect().top-top,behavior:'instant'});
   document.querySelector('[data-action="lang"]').focus({preventScroll:true});break
  }
  case 'fav':{
@@ -2587,8 +2602,7 @@ render();
 (()=>{
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar=document.createElement('div');bar.id='ps-reading-progress';document.body.appendChild(bar);
-  const update=()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0)+'%'};
-  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+  positionUI();
   if(!reduce && 'IntersectionObserver' in window){
     const targets=document.querySelectorAll('main section, body > section, .block, #featured, #collections, #offers, #products, #website-studio, #faq');
     const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ps-visible');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
