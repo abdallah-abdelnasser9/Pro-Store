@@ -264,6 +264,10 @@ p{color:var(--muted)}
 .cover :is(.duolingo,.claude,.datacamp).tile img{object-fit:cover}
 .sale,.saving{display:inline-block;border-radius:9px;font-size:.83rem;font-weight:700;padding:4px 10px}
 .sale{position:absolute;inset-inline-start:12px;top:12px;background:#0a2446ed;color:white}
+.stock-badge{display:inline-flex;align-self:flex-start;max-width:100%;align-items:center;gap:5px;padding:3px 7px;margin-block:6px 2px;background:#FFF3D6;color:#92400E;border:1px solid #FBD38D;border-radius:7px;font-size:.75rem;font-weight:700;line-height:1.45}
+.stock-badge:before{content:'';width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#D97706}
+[data-theme=dark] .stock-badge{background:#573D22;color:#FFD99B;border-color:#916023}
+[data-theme=dark] .stock-badge:before{background:#FBBF24}
 .toggle.fav{position:absolute;inset-inline-end:12px;top:12px;border-radius:50%;height:36px;width:36px;background:#ffffffed;color:#192d4c;box-shadow:0 2px 7px #14284910}
 .toggle .ico{width:19px;height:19px}
 .fav[aria-pressed=true],.utility[aria-pressed=true]{color:#de335f}
@@ -289,37 +293,131 @@ p{color:var(--muted)}
 .cats button{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center;line-height:1.4;min-height:114px;background:var(--paper);border:1px solid var(--line);border-radius:15px;font-size:.905rem;font-weight:600;padding:10px 4px}
 .cats .ico{width:30px;height:30px;color:var(--accent)}
 .cats [aria-pressed=true]{background:var(--tone);border-color:var(--accent)}
-.bundles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-/* Bundle artwork and ticket edge */
-.bundle{
- --wash:#60A5FA;--lineArt:#2563EB;--pad:23px;
- display:grid;grid-template-columns:minmax(0,1fr) 31%;grid-template-rows:auto 1fr auto;align-items:center;
- background:radial-gradient(ellipse at 20% 5%,color-mix(in srgb,var(--wash) 23%,transparent),transparent 62%),var(--paper);
- padding:var(--pad) var(--pad) 0;position:relative;isolation:isolate;overflow:hidden
+/* Availability for sold-out subscriptions */
+.sale.unavailable,.stockStatus{background:#9F253E;color:white}
+.stockStatus{display:inline-block;font-size:.8rem;line-height:1.5;padding:3px 9px;border-radius:7px;margin:4px;font-weight:700}
+.buy .btn.stockContact,.dlgActions .btn.stockContact,.column .btn.stockContact{white-space:normal;line-height:1.5;gap:6px;padding:8px;font-size:.9rem}
+.stockContact .ico{width:17px;height:17px}
+@media(max-width:740px){
+ .buy .btn.stockContact,.column .btn.stockContact{font-size:.8rem;padding:6px 4px;gap:4px}
+ .buy .btn.stockContact .ico,.column .btn.stockContact .ico{width:15px;height:15px}
 }
-.bundle:nth-child(2){--wash:#93C5FD;--lineArt:#3B82F6}
-[dir=ltr] .bundle{background:radial-gradient(ellipse at 80% 5%,color-mix(in srgb,var(--wash) 23%,transparent),transparent 62%),var(--paper)}
-.offerCopy{grid-column:1;grid-row:1;min-width:0}
-.offerCopy h3{font-size:1.22rem;margin:9px 0 5px;text-wrap:balance}
-.included{grid-column:1;grid-row:2;align-self:start;padding-bottom:16px}
-.included p{font-size:.91rem;line-height:1.85;display:flex;align-items:baseline;gap:6px}
-.included .ico{color:var(--accent);width:16px;height:16px;align-self:flex-start;margin-block-start:5px;stroke-width:2.6}
-.included bdi,.cartOffer bdi{font-weight:600;color:var(--ink)}
-.included .term{white-space:normal}
-.twins{grid-column:2;grid-row:1/3;position:relative;aspect-ratio:184/144;width:100%;max-width:176px;justify-self:center;margin-bottom:12px}
-.twins>svg{width:100%;height:100%;position:absolute;inset:0;color:var(--lineArt);opacity:.62}
-.twins .tile{position:absolute;width:46%;top:8%;left:7%;transform:rotate(-12deg)}
-.twins .tile+.tile{left:auto;right:7%;top:auto;bottom:9%;transform:rotate(11deg)}
-.pair{position:absolute;left:50%;top:50%;translate:-50% -50%;width:18%;aspect-ratio:1;display:grid;place-items:center;background:var(--paper);border-radius:50%;box-shadow:0 3px 9px #111c4240}
-.pair .ico{width:68%;height:68%;stroke-width:2.7}
-.bundle .endrow{grid-column:1/-1;position:relative;margin:0;gap:8px;padding:15px 0;border-top:1.5px dashed color-mix(in srgb,var(--lineArt) 45%,var(--line))}
-.bundle .endrow:before,.bundle .endrow:after{content:"";position:absolute;width:18px;aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:50%;left:calc(-10px - var(--pad));top:-11px}
-.bundle .endrow:after{left:auto;right:calc(-10px - var(--pad))}
-.bundle .endrow .btn{padding-inline:16px}
-.bundle .btn svg{width:16px}
-[dir=rtl] .bundle .btn svg{transform:rotate(180deg)}
-.bundle .price strong,.offerDialog .price strong{font-size:1.44rem}
-.bundle .saving{background:color-mix(in srgb,var(--wash) 16%,var(--paper));color:var(--ink);border-radius:8px}
+#offers{scroll-margin-top:18px}
+/* Royal Blue offer tickets */
+.bundles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bundle{--edge:20px;--start:#c3d6ff;--end:#99dcef;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 18px #0e30700a}
+.bundle[data-pair="canva-med"]{--start:#dbd5ff;--end:#adede1}
+.bundle[data-pair="office-canva"]{--start:#a9dafd;--end:#d5c6ff}
+.bundle[data-pair="chatgpt-uptodate"]{--start:#a1e4d7;--end:#d2efba}
+.bundle[data-pair="office-uptodate"]{--start:#bee5ff;--end:#9edfd6}
+.bundle[data-pair="autodesk-chatgpt"]{--start:#c0cced;--end:#9edbd5}
+.bundle[data-pair="autodesk-canva"]{--start:#b7c6ff;--end:#efcaf9}
+.ticketArt{position:relative;isolation:isolate;display:grid;place-items:center;height:138px;overflow:hidden;background:radial-gradient(ellipse at 48% 20%,#ffffff97,transparent 65%),linear-gradient(120deg,var(--start),var(--end))}
+.ticketArt:before,.ticketArt:after{content:'';position:absolute;inset:-28%;z-index:-1;pointer-events:none}
+.ticketArt:before{background:repeating-radial-gradient(ellipse 52% 105% at 7% 110%,transparent 0 8px,#ffffff7a 8.5px 9.5px,transparent 10px 13px);mask-image:linear-gradient(80deg,black 20%,transparent 57%)}
+.ticketArt:after{background:repeating-radial-gradient(ellipse 40% 95% at 100% 0,transparent 0 10px,#ffffff8a 10.5px 11.5px,transparent 12px 15px);mask-image:linear-gradient(265deg,black 20%,transparent 56%)}
+.twins{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;direction:ltr;margin-top:19px}
+.twins .tile{width:62px;transform:rotate(-9deg);--depth:3px}
+.twins .tile:last-child{transform:rotate(9deg)}
+.twins .pair{display:grid;place-items:center;color:#10224F;background:#ffffffeb;width:26px;height:26px;border-radius:50%;box-shadow:0 3px 9px #142f6a20}
+.pair .ico{width:16px;height:16px;stroke-width:2.6}
+:is(.twins,.item) .microsoft365 img{transform:scale(1.62)}
+:is(.twins,.item) .autodesk img{object-fit:cover;object-position:0 50%;transform:scale(4.5) translateX(4.3%);transform-origin:32% 50%}
+:is(.twins,.item) .autodesk{--rim:#686d7d;--side:#363d54;background:black}
+.bundle .saving{display:inline-flex;align-items:center;gap:5px;width:fit-content;position:absolute;top:12px;inset-inline-start:12px;background:#10224F;color:white;font-weight:700;padding:4px 10px;font-size:.78rem;border-radius:7px;line-height:1.55}
+.bundle .saving .ico{width:15px;height:15px;flex:none}
+.bundleInfo{flex:1;padding:18px var(--edge);display:grid;gap:12px;align-content:start}
+.bundleLine{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.bundleLine+.bundleLine{border-top:1px solid var(--line);padding-top:11px}
+.bundleLine strong{font-size:1rem;line-height:1.4}
+.bundleLine small{color:var(--muted);font-size:.84rem;line-height:1.6}
+.bundleLine bdi{white-space:nowrap}
+.bundle .endrow{border-top:1.5px dashed var(--line);padding:15px var(--edge);margin:0;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--soft) 34%,var(--paper))}
+.bundle .price{gap:1px;align-items:start;display:flex;flex-direction:column-reverse;line-height:1.25}
+.bundle .price strong,.offerDialog .price strong{font-size:1.4rem}
+.bundle .price del{font-size:.86rem}
+.bundle .endrow .btn{padding-inline:14px;min-height:44px;font-size:.88rem}
+.bundle:not(.spotlight) .endrow .btn{position:static}
+.bundle:not(.spotlight) .endrow .btn:after{content:'';position:absolute;inset:0;z-index:3;cursor:pointer}
+.bundle .btn .ico{width:16px;height:16px}
+[dir=rtl] .bundle .btn .ico{transform:rotate(180deg)}
+.bundle:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.bundle .btn:focus-visible{outline:0}
+.bundles .spotlight{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr) minmax(200px,.8fr);align-items:center;min-height:226px;color:white;border:0;background:radial-gradient(ellipse 40% 150% at 55% 130%,#2588fc,transparent 82%),linear-gradient(108deg,#10265f,#1c4cbb 59%,#102660);box-shadow:0 10px 24px #153a8b1a}
+[dir=ltr] .bundles .spotlight{background:radial-gradient(ellipse 40% 150% at 45% 130%,#2588fc,transparent 82%),linear-gradient(252deg,#10265f,#1c4cbb 59%,#102660)}
+.spotlight .ticketArt{grid-column:2;grid-row:1;position:static;background:none;height:auto;overflow:visible}
+.spotlight .ticketArt:before,.spotlight .ticketArt:after{opacity:.24}
+.spotlight .twins{gap:20px;margin-top:0}
+.spotlight .twins .tile{width:clamp(74px,7.8vw,102px);--depth:6px;box-shadow:0 1px 1px var(--rim),0 var(--depth) var(--side),0 22px 34px -5px #031746a1}
+.spotlight .twins .tile:first-child{top:-12px;transform:rotate(-12deg)}
+.spotlight .twins .tile:last-child{top:12px;transform:rotate(12deg)}
+.spotlight .pair{width:34px;height:34px;color:white;border:1px solid #ffffff70;background:#ffffff22}
+.spotlight .pair .ico{width:20px;height:20px}
+.spotlight .saving{position:static;background:#DBEAFE;color:#10224F;font-size:.88rem}
+.spotlight .bundleInfo{grid-column:1;grid-row:1;gap:8px;padding:26px clamp(22px,2.5vw,36px);padding-inline-end:8px}
+.spotlight h3{font-size:clamp(1.22rem,2.05vw,1.72rem);line-height:1.4;margin:4px 0}
+.spotlight .bundleLine{justify-content:flex-start;gap:3px 9px;align-items:center;position:relative;padding-inline-start:24px}
+.spotlight .bundleLine .ico{position:absolute;inset-inline-start:0;top:3px;width:17px;height:17px;color:#b5deff}
+.spotlight .bundleLine+.bundleLine{border:0;padding-top:0}
+.spotlight .bundleLine small{color:#d8eaff;font-size:.92rem}
+.spotlight .bundleLine strong{font-size:.97rem;min-width:0}
+.spotlight .endrow{position:relative;flex-direction:column;justify-content:center;align-self:stretch;gap:16px;background:#03154628;border-top:0;border-inline-start:2px dashed #ffffff52}
+.spotlight .endrow:before,.spotlight .endrow:after{content:'';position:absolute;inset-inline-start:-13px;top:-12px;width:24px;height:24px;background:var(--bg);border-radius:50%}
+.spotlight .endrow:after{top:auto;bottom:-12px}
+.spotlight .price{align-items:center;gap:0}
+.spotlight .price strong{font-size:2rem;color:white}
+.spotlight .price del{color:#d4e3ff;font-size:1rem}
+.spotlight .endrow .btn{position:static;background:#fff;color:#153b9b;width:min(100%,175px)}
+.cartOffer bdi{font-weight:600;color:var(--ink)}
+#offers .fine{margin:14px 0 0}
+@media(max-width:1100px){
+ .bundles{gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spotlight .twins{gap:12px}
+ .spotlight .twins .tile{width:68px}
+ .spotlight .bundleLine strong{font-size:.88rem;overflow-wrap:normal}
+ .spotlight .bundleLine small{font-size:.81rem}
+ .spotlight .bundleInfo{padding-inline-start:21px}
+ .spotlight .endrow{padding-inline:14px}
+}
+@media(max-width:860px){
+ .bundles .spotlight{grid-template-columns:minmax(0,1fr) 210px}
+ .spotlight .ticketArt{grid-column:2;grid-row:1}
+ .spotlight .endrow{grid-row:2;grid-column:1/-1;border-inline-start:0;border-top:1.5px dashed #ffffff52;flex-direction:row;justify-content:space-between;padding:13px 22px}
+ .spotlight .endrow:before,.spotlight .endrow:after{top:-13px;inset-inline-start:-12px}
+ .spotlight .endrow:after{inset-inline-start:auto;inset-inline-end:-12px}
+ .spotlight .price{flex-direction:row;align-items:baseline;gap:10px}
+ .spotlight .price strong{font-size:1.5rem}
+}
+@media(max-width:740px){
+ .bundles{grid-template-columns:1fr;gap:16px}
+ .bundle{--edge:17px}
+ .bundle .ticketArt{height:132px}
+ .bundle .twins{margin-top:23px}
+ .bundle .twins .tile{width:60px}
+ .bundle .bundleInfo{padding:15px var(--edge);gap:9px}
+ .bundles .spotlight{display:flex;align-items:stretch}
+ .spotlight .ticketArt{height:142px}
+ .spotlight .bundleInfo{padding-top:0}
+ .spotlight .twins{margin-top:27px}
+ .spotlight .saving{position:absolute;font-size:.78rem}
+ .spotlight h3{margin-top:0}
+ .spotlight .twins .tile{width:68px}
+ .spotlight .twins .tile:first-child{top:-5px}
+ .spotlight .twins .tile:last-child{top:5px}
+ .spotlight .endrow{padding:14px var(--edge);gap:8px}
+ .spotlight .endrow .btn{width:auto}
+ .spotlight .price{flex-direction:column-reverse;align-items:start;gap:1px}
+ .spotlight .price del{font-size:.86rem}
+ .bundleLine strong{font-size:.95rem}
+}
+@media(max-width:385px){
+ .bundle{--edge:13px}
+ .bundle .endrow .btn{padding-inline:10px;font-size:.82rem}
+ .bundle .price strong{font-size:1.18rem}
+ .bundle .endrow .btn .ico{display:none}
+ .bundle .saving{top:8px;inset-inline-start:8px}
+ .bundle .twins{margin-top:29px}
+}
 .partnerOptions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:5px}
 .partnerOptions .choice{font-size:.875rem;padding:11px 9px;line-height:1.4;font-weight:600}
 .cartOffer{padding:10px 16px 14px;border:1px solid var(--line);border-radius:15px;background:var(--bg);margin-bottom:12px}
@@ -445,7 +543,7 @@ dialog.menu{width:min(400px,95vw)}
  .heroBtns .btn{padding-inline:15px;font-size:.935rem}
  .trust{font-size:.81rem}
  .trust span+span{margin-inline-start:11px;padding-inline-start:11px}
- .bundle{--pad:19px}
+
  .cards .details{padding-inline:13px}
  .tools{gap:2px}
  .divider{margin-inline:2px}
@@ -546,7 +644,7 @@ dialog.menu{width:min(400px,95vw)}
  .basket .ico{width:18px}
  .cats button{font-size:.81rem;min-height:88px;gap:8px}
  .cats .ico{width:24px;height:24px}
- .bundles{grid-template-columns:1fr;gap:12px}
+
  .bar{padding-block:8px}
  .searchrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .search{grid-column:1/-1}
@@ -624,33 +722,6 @@ dialog.menu{width:min(400px,95vw)}
  .copy h1{font-size:1.77rem}
 }
 @media(min-width:331px) and (max-width:420px){
-}
-@media(max-width:1100px){
- .bundle{grid-template-columns:minmax(0,1fr) 30%;--pad:18px}
- .twins{grid-row:1;margin:0;max-width:135px}
- .twins .tile{--depth:3px}
- .offerCopy h3{font-size:1.08rem}
- .included{grid-column:1/-1;padding:8px 0 14px}
- .bundle .endrow{padding:13px 0}
- .bundle .endrow .btn{padding-inline:12px}
-}
-@media(min-width:1101px){
- .bundle{grid-template-columns:minmax(0,1fr) 30%}
-}
-@media(max-width:500px){
- .bundle{--pad:17px}
- .included p{font-size:.875rem}
- .offerCopy h3{font-size:1.07rem}
- .bundle .endrow .btn{gap:4px;min-height:42px;padding-inline:10px}
- .bundle .price strong{font-size:1.28rem}
-}
-@media(max-width:380px){
- .bundle{--pad:14px}
- .included p{font-size:.84rem}
- .bundle .endrow .btn{font-size:.83rem;padding-inline:9px}
- .bundle .endrow .btn .ico{display:none}
- .bundle .price strong{font-size:1.13rem}
- .bundle .price del{font-size:.76rem}
 }
 /* Interactive brand artwork */
 .cosmos:before{content:'';position:absolute;inset:9% 5%;background:radial-gradient(ellipse,#2563EB45,transparent 64%);border-radius:50%}
@@ -761,7 +832,7 @@ dialog.menu{width:min(400px,95vw)}
   .card:hover .halo{scale:1.09;rotate:9deg}
   .cats button:hover .ico{translate:0 -3px;rotate:-6deg}
   .bundle:hover .twins .tile{translate:-4% -4%;rotate:-3deg}
-  .bundle:hover .twins .tile+.tile{translate:4% 4%;rotate:4deg}
+  .bundle:hover .twins .tile:last-child{translate:4% 4%;rotate:4deg}
   .bundle .btn:hover .ico{translate:3px 0}
   [dir=rtl] .bundle .btn:hover .ico{translate:-3px 0}
  }
@@ -953,7 +1024,7 @@ dialog.menu{width:min(400px,95vw)}
   .card:hover .cover img,.card:hover .visual img{transform:scale(1.055);filter:saturate(1.08)}
   /* Offer cards float gently, without shifting layout */
   .bundles .bundle{transition:transform .3s ease,box-shadow .3s ease}
-  .bundles .bundle:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(16,49,91,.15)}
+  .bundles .bundle:hover{box-shadow:0 15px 35px rgba(16,49,91,.14)}
   /* FAQ disclosure motion */
   .faq details{transition:border-color .25s ease,background .25s ease}
   .faq details[open]{border-color:#5b9fe6;background:color-mix(in srgb,#4a9ce8 5%,transparent)}
@@ -1027,19 +1098,19 @@ const products=[
     "accent": "#20bf9e",
     "plans": [
       {
-        "ar": "شهر · حساب خاص",
+        "ar": "مدة شهر · حساب خاص",
         "en": "1 month · Private account",
         "price": 550,
         "originalPrice": 600
       },
       {
-        "ar": "شهر · مشترك بين 4 أفراد · السعر للفرد",
+        "ar": "مدة شهر · مشترك بين 4 أفراد · السعر للفرد",
         "en": "1 month · Shared by 4 · Per person",
         "price": 250,
         "originalPrice": 300
       },
       {
-        "ar": "شهر · مشترك بين فردين · السعر للفرد",
+        "ar": "مدة شهر · مشترك بين فردين · السعر للفرد",
         "en": "1 month · Shared by 2 · Per person",
         "price": 400
       }
@@ -1064,7 +1135,7 @@ const products=[
     "accent": "#079b82",
     "plans": [
       {
-        "ar": "شهر · دعوة على إيميلك الشخصي",
+        "ar": "مدة شهر · دعوة على إيميلك الشخصي",
         "en": "1 month · Invitation to your email",
         "price": 600,
         "originalPrice": 750
@@ -1081,32 +1152,39 @@ const products=[
       "شات جى بى تى",
       "openai"
     ],
-    "id": "chatgptbusiness"
+    "id": "chatgptbusiness",
+    "limitedStock": true
   },
   {
-    "name": "Gemini Plus",
-    "cat": "ai",
-    "accent": "#9c75ff",
+    "name": "Microsoft 365",
+    "cat": "productivity",
+    "accent": "#fb9168",
     "plans": [
       {
-        "ar": "سنة واحدة · دعوة على إيميلك الشخصي",
-        "en": "1 year · Invitation to your personal email",
-        "price": 550
+        "ar": "مدة سنة · اكونت جاهز",
+        "en": "1 year · Ready account",
+        "price": 300,
+        "originalPrice": 400
+      },
+      {
+        "ar": "مدة سنة · تفعيل على إيميلك الشخصي",
+        "en": "1 year · Activation on your personal email",
+        "price": 600
       }
     ],
     "description": {
-      "ar": "Gemini 4 Hydrogen بضعف حدود الاستخدام، وإنشاء الصور والفيديوهات مع 200 وحدة Google Flow.\n☁️ مساحة تخزين 400GB، مع Gemini Notebook.",
-      "en": "Gemini 4 Hydrogen with double the usage limits, plus image and video generation with 200 Google Flow credits.\n☁️ 400GB of storage and Gemini Notebook."
+      "ar": "تطبيقات المكتب والإنتاجية لمستنداتك وجداولك وعروضك.",
+      "en": "Office and productivity apps for documents, sheets, and slides."
     },
     "aliases": [
-      "جيميني بلس",
-      "جيميناي بلس",
-      "جمني",
-      "جيمناي",
-      "جوجل اي اي بلس",
-      "google ai plus"
+      "مايكروسوفت 365",
+      "مايكروسوفت اوفيس",
+      "مايكروسوفت",
+      "ميكروسوفت",
+      "اوفيس",
+      "office 365"
     ],
-    "id": "geminiplus"
+    "id": "microsoft365"
   },
   {
     "name": "Canva Pro",
@@ -1125,7 +1203,7 @@ const products=[
         "price": 300
       },
       {
-        "ar": "سنة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 200
       }
@@ -1166,6 +1244,37 @@ const products=[
     "id": "uptodate"
   },
   {
+    "name": "Zoom Pro",
+    "cat": "productivity",
+    "accent": "#4c9cff",
+    "plans": [
+      {
+        "ar": "مدة شهر",
+        "en": "1 month",
+        "price": 300,
+        "originalPrice": 350
+      },
+      {
+        "ar": "3 شهور",
+        "en": "3 months",
+        "price": 800
+      },
+      {
+        "ar": "6 شهور",
+        "en": "6 months",
+        "price": 1400
+      }
+    ],
+    "description": {
+      "ar": "مكالمات واجتماعات فيديو للعمل، التعليم، والتعاون عن بُعد.",
+      "en": "Video meetings and collaboration tools for work and learning."
+    },
+    "aliases": [
+      "زوم برو"
+    ],
+    "id": "zoom"
+  },
+  {
     "name": "Gemini Pro",
     "cat": "ai",
     "accent": "#9676ff",
@@ -1187,50 +1296,9 @@ const products=[
       "جمني",
       "google ai pro"
     ],
-    "id": "googleaipro"
-  },
-  {
-    "name": "Claude",
-    "cat": "ai",
-    "accent": "#f2a27f",
-    "plans": [
-      {
-        "ar": "اكونت مشترك 3 أفراد · شهر · سعر الفرد",
-        "en": "Shared account · 3 people · 1 month · per person",
-        "price": 700
-      },
-      {
-        "ar": "اكونت مشترك فردين · شهر · سعر الفرد",
-        "en": "Shared account · 2 people · 1 month · per person",
-        "price": 1000
-      },
-      {
-        "ar": "اكونت برايفت · شهر",
-        "en": "Private account · 1 month",
-        "price": 1500
-      },
-      {
-        "ar": "Claude API · باقة 100 دولار · مدة شهر",
-        "en": "Claude API · 100 USD package · 1 month",
-        "price": 350
-      },
-      {
-        "ar": "Claude API · باقة 500 دولار · مدة شهر",
-        "en": "Claude API · 500 USD package · 1 month",
-        "price": 750
-      }
-    ],
-    "description": {
-      "ar": "مساعد ذكاء اصطناعي للكتابة والتحليل والبحث وتنظيم الأفكار.",
-      "en": "AI assistance for writing, analysis, research, and thoughtful work."
-    },
-    "aliases": [
-      "كلود",
-      "كلاود",
-      "انثروبيك",
-      "anthropic"
-    ],
-    "id": "claude"
+    "id": "googleaipro",
+    "inquiry": true,
+    "outOfStock": true
   },
   {
     "name": "Autodesk",
@@ -1238,10 +1306,10 @@ const products=[
     "accent": "#ffbe64",
     "plans": [
       {
-        "ar": "سنة · على إيميلك الشخصي",
+        "ar": "مدة سنة · على إيميلك الشخصي",
         "en": "1 year · On your personal email",
-        "price": 250,
-        "originalPrice": 350
+        "price": 300,
+        "originalPrice": 400
       },
       {
         "ar": "3 سنين",
@@ -1265,35 +1333,31 @@ const products=[
     "id": "autodesk"
   },
   {
-    "name": "Microsoft 365",
-    "cat": "productivity",
-    "accent": "#fb9168",
+    "name": "Gemini Plus",
+    "cat": "ai",
+    "accent": "#9c75ff",
     "plans": [
       {
-        "ar": "سنة · اكونت جاهز",
-        "en": "1 year · Ready account",
-        "price": 300,
-        "originalPrice": 400
-      },
-      {
-        "ar": "سنة · تفعيل على إيميلك الشخصي",
-        "en": "1 year · Activation on your personal email",
-        "price": 600
+        "ar": "مدة سنة · دعوة على إيميلك الشخصي",
+        "en": "1 year · Invitation to your personal email",
+        "price": 550
       }
     ],
     "description": {
-      "ar": "تطبيقات المكتب والإنتاجية لمستنداتك وجداولك وعروضك.",
-      "en": "Office and productivity apps for documents, sheets, and slides."
+      "ar": "Gemini 4 Hydrogen بضعف حدود الاستخدام، وإنشاء الصور والفيديوهات مع 200 وحدة Google Flow.\n☁️ مساحة تخزين 400GB، مع Gemini Notebook.",
+      "en": "Gemini 4 Hydrogen with double the usage limits, plus image and video generation with 200 Google Flow credits.\n☁️ 400GB of storage and Gemini Notebook."
     },
     "aliases": [
-      "مايكروسوفت 365",
-      "مايكروسوفت اوفيس",
-      "مايكروسوفت",
-      "ميكروسوفت",
-      "اوفيس",
-      "office 365"
+      "جيميني بلس",
+      "جيميناي بلس",
+      "جمني",
+      "جيمناي",
+      "جوجل اي اي بلس",
+      "google ai plus"
     ],
-    "id": "microsoft365"
+    "id": "geminiplus",
+    "inquiry": true,
+    "outOfStock": true
   },
   {
     "name": "ChatGPT Go",
@@ -1326,7 +1390,7 @@ const products=[
     "accent": "#9ddd50",
     "plans": [
       {
-        "ar": "سنة · تفعيل على إيميلك الشخصي",
+        "ar": "مدة سنة · تفعيل على إيميلك الشخصي",
         "en": "1 year · Activation on personal email",
         "price": 150,
         "originalPrice": 200
@@ -1350,7 +1414,7 @@ const products=[
     "accent": "#5178fb",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 350
       }
@@ -1373,7 +1437,7 @@ const products=[
     "accent": "#37d0b4",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 900
       }
@@ -1395,7 +1459,7 @@ const products=[
     "accent": "#f07a92",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 300
       }
@@ -1426,7 +1490,7 @@ const products=[
         "price": 650
       },
       {
-        "ar": "Team · شهر واحد",
+        "ar": "Team · مدة شهر",
         "en": "Team · 1 month",
         "price": 300
       }
@@ -1443,35 +1507,47 @@ const products=[
     "id": "capcut"
   },
   {
-    "name": "Zoom Pro",
-    "cat": "productivity",
-    "accent": "#4c9cff",
+    "name": "Claude",
+    "cat": "ai",
+    "accent": "#f2a27f",
     "plans": [
       {
-        "ar": "شهر واحد",
-        "en": "1 month",
-        "price": 300,
-        "originalPrice": 350
+        "ar": "اكونت مشترك 3 أفراد · مدة شهر · سعر الفرد",
+        "en": "Shared account · 3 people · 1 month · per person",
+        "price": 700
       },
       {
-        "ar": "3 شهور",
-        "en": "3 months",
-        "price": 800
+        "ar": "اكونت مشترك فردين · مدة شهر · سعر الفرد",
+        "en": "Shared account · 2 people · 1 month · per person",
+        "price": 1000
       },
       {
-        "ar": "6 شهور",
-        "en": "6 months",
-        "price": 1400
+        "ar": "اكونت برايفت · مدة شهر",
+        "en": "Private account · 1 month",
+        "price": 1500
+      },
+      {
+        "ar": "Claude API · باقة 100 دولار · مدة شهر",
+        "en": "Claude API · 100 USD package · 1 month",
+        "price": 350
+      },
+      {
+        "ar": "Claude API · باقة 500 دولار · مدة شهر",
+        "en": "Claude API · 500 USD package · 1 month",
+        "price": 750
       }
     ],
     "description": {
-      "ar": "مكالمات واجتماعات فيديو للعمل، التعليم، والتعاون عن بُعد.",
-      "en": "Video meetings and collaboration tools for work and learning."
+      "ar": "مساعد ذكاء اصطناعي للكتابة والتحليل والبحث وتنظيم الأفكار.",
+      "en": "AI assistance for writing, analysis, research, and thoughtful work."
     },
     "aliases": [
-      "زوم برو"
+      "كلود",
+      "كلاود",
+      "انثروبيك",
+      "anthropic"
     ],
-    "id": "zoom"
+    "id": "claude"
   },
   {
     "name": "Figma Pro",
@@ -1502,7 +1578,7 @@ const products=[
     "accent": "#fc6aaf",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 250
       }
@@ -1550,7 +1626,7 @@ const products=[
         "price": 200
       },
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 300
       }
@@ -1602,7 +1678,7 @@ const products=[
     "accent": "#5aa6ff",
     "plans": [
       {
-        "ar": "سنة واحدة · بدون ضمان",
+        "ar": "مدة سنة · بدون ضمان",
         "en": "1 year · No guarantee",
         "price": 450,
         "guarantee": false
@@ -1637,12 +1713,12 @@ const products=[
     "accent": "#f0af5b",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 900
       },
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 450
       }
@@ -1684,7 +1760,7 @@ const products=[
     "accent": "#e678f5",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 400
       }
@@ -1716,7 +1792,7 @@ const products=[
         "price": 700
       },
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 1200
       }
@@ -1737,7 +1813,7 @@ const products=[
     "accent": "#128248",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 300
       }
@@ -1791,7 +1867,7 @@ const products=[
         "price": 500
       },
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 650
       }
@@ -1812,7 +1888,7 @@ const products=[
     "accent": "#ff233c",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 130
       }
@@ -1834,7 +1910,7 @@ const products=[
     "accent": "#c3c7d4",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 500
       }
@@ -1856,7 +1932,7 @@ const products=[
     "accent": "#42b4b3",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 300
       }
@@ -1877,7 +1953,7 @@ const products=[
     "accent": "#9b54fa",
     "plans": [
       {
-        "ar": "شهر واحد",
+        "ar": "مدة شهر",
         "en": "1 month",
         "price": 550
       }
@@ -1899,7 +1975,7 @@ const products=[
     "accent": "#fa6b9e",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 600
       }
@@ -1921,7 +1997,7 @@ const products=[
     "accent": "#26283d",
     "plans": [
       {
-        "ar": "شهر · 10,000 كريدت",
+        "ar": "مدة شهر · 10,000 كريدت",
         "en": "1 month · 10,000 credits",
         "price": 200
       }
@@ -1944,7 +2020,7 @@ const products=[
     "accent": "#55c7c3",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 1150
       }
@@ -1987,7 +2063,7 @@ const products=[
     "accent": "#31d6a6",
     "plans": [
       {
-        "ar": "سنة واحدة",
+        "ar": "مدة سنة",
         "en": "1 year",
         "price": 500
       }
@@ -2017,10 +2093,12 @@ const bundles = [
  {id:'canva-med',name:['باقة التصميم والطب','Design & medicine'],price:750,originalPrice:950,base:['canva',0],partners:['uptodate']},
  {id:'office-canva',name:['عرض Microsoft Office + Canva Pro','Microsoft Office + Canva Pro Offer'],price:400,originalPrice:500,base:['canva',2],partners:['microsoft365']},
  {id:'chatgpt-uptodate',name:['عرض ChatGPT Plus + UpToDate','ChatGPT Plus + UpToDate Offer'],price:1000,originalPrice:1150,base:['chatgptplus',0],partners:['uptodate']},
- {id:'office-uptodate',name:['عرض Microsoft Office + UpToDate','Microsoft Office + UpToDate Offer'],price:700,originalPrice:850,base:['microsoft365',0],partners:['uptodate']}
+ {id:'office-uptodate',name:['عرض Microsoft Office + UpToDate','Microsoft Office + UpToDate Offer'],price:700,originalPrice:850,base:['microsoft365',0],partners:['uptodate']},
+ {id:'autodesk-chatgpt',name:['عرض Autodesk + ChatGPT Plus','Autodesk + ChatGPT Plus Offer'],price:700,originalPrice:850,base:['autodesk',0],partners:['chatgptplus']},
+ {id:'autodesk-canva',name:['عرض Autodesk + Canva Pro','Autodesk + Canva Pro Offer'],price:400,originalPrice:500,base:['autodesk',0],partners:['canva'],partnerPlan:2}
 ];
 const offerById=key=>bundles.find(b=>b.id===key);
-const offerItems=(offer,partner)=>[offer.base,[partner,0]];
+const offerItems=(offer,partner)=>[offer.base,[partner,offer.partnerPlan??0]];
 const phone='201273454584', secondPhone='201509032234';
 const facebook='https://www.facebook.com/share/1Ce5GKEsCW/';
 const $=id=>document.getElementById(id);
@@ -2096,6 +2174,8 @@ function persist(){
 let query='',cat='all',sort='featured',range='all',studio=0;
 const norm=s=>String(s).toLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ڤ/g,'ف').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9\u0621-\u064A]/g,'');
 const index=new Map(products.map(p=>[p.id,[p.name,...p.aliases,p.description.ar,p.description.en,categories.ar[p.cat],categories.en[p.cat],...p.plans.flatMap(q=>[q.ar,q.en])].map(norm)]));
+// Preferred plans displayed on product cards whenever eligible.
+const preferredCardPlan={chatgptplus:0,canva:0,coursera:1};
 function results(){
  const text=norm(query),words=query.trim().split(/\s+/).map(norm).filter(Boolean);
  const rows=[];
@@ -2104,7 +2184,7 @@ function results(){
   const fields=index.get(p.id);
   if(text&&!fields.some(s=>s.includes(text))&&!words.every(w=>fields.some(s=>s.includes(w))))continue;
   // ChatGPT Plus always advertises its private-account option on the product card.
-  // Other products continue to use the lowest eligible subscription price.
+  // The preferred plan takes priority; otherwise show the lowest eligible price.
   const cardPlanIndexes=p.id==='chatgptplus'?[0]:p.plans.map((q,i)=>i);
   const eligible=cardPlanIndexes.filter(i=>{
    const v=p.plans[i].price;
@@ -2112,7 +2192,8 @@ function results(){
   });
   if(!eligible.length)continue;
   const fallback=eligible.reduce((a,b)=>p.plans[a].price<=p.plans[b].price?a:b);
-  const i=p.id==="canva" && eligible.includes(0) ? 0 : fallback;
+  const preferred=preferredCardPlan[p.id];
+   const i=eligible.includes(preferred)?preferred:fallback;
   rows.push({p,i,q:p.plans[i]});
  }
  if(sort==='priceUp')rows.sort((a,b)=>a.q.price-b.q.price);
@@ -2135,6 +2216,7 @@ const general=()=>t('أهلًا Pro Store، عندي سؤال عن الاشتر�
 const waURL=(msg='',number=phone)=>'https://wa.me/'+number+(msg?'?text='+encodeURIComponent(msg):'');
 const external=(url,copy,cls='')=>`<a class="${cls}" href="${html(url)}" target="_blank" rel="noopener noreferrer">${copy}</a>`;
 const paths={
+ tag:'<path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9Z"/><circle cx="8" cy="8" r="1.3"/>',
  pause:'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',
  play:'<path d="M6 4v16l14-8Z" fill="currentColor"/>',
  heart:'<path d="M20.5 4.9a5.5 5.5 0 0 0-7.8 0l-.7.7-.7-.7a5.52 5.52 0 0 0-7.8 7.8L12 21l8.5-8.3a5.53 5.53 0 0 0 0-7.8Z"/>',
@@ -2240,42 +2322,46 @@ function toggle(id,which,i=choices[id]){
  const copy=fav?(on?t('إزالة من المفضلة','Remove favorite'):t('أضف للمفضلة','Save favorite')):(on?t('إزالة من المقارنة','Remove from comparison'):t('أضف للمقارنة','Add to comparison'));
  return `<button class="toggle ${which}" ${action(which,id)} data-i="${i}" aria-pressed="${on}" ${label(copy+' '+product(id).name)}>${icon(fav?'heart':'compare')}</button>`
 }
+const limitedBadge=p=>p.limitedStock&&!p.outOfStock?`<span class="stock-badge">${t('متاح حتى نفاد الكمية','Available while stock lasts')}</span>`:'';
 function card(p,i=choices[p.id],isPick=false){
  const id=p.id,q=p.plans[i],off=discount(q),inCart=cart.has(id)&&choices[id]===i;
  const copy=p.plans.length>1?t('عرض الباقات','View plans'):t('عرض التفاصيل','Quick view');
  const badge=p.outOfStock?t('نفد المخزون','Out of stock'):p.inquiry?t('استفسار فقط','Inquiry only'):off?t('خصم ','Save ')+off+'%':'';
  return `<article class="card" data-product="${id}">
-  <div class="visual">${cover(p,isPick)}${badge?`<span class="sale">${badge}</span>`:''}</div>
+  <div class="visual">${cover(p,isPick)}${badge?`<span class="sale${p.outOfStock?' unavailable':''}">${badge}</span>`:''}</div>
   ${toggle(id,'fav')}
   <div class="details"><div class="ident"><span>${categories[lang][p.cat]}</span>${toggle(id,'versus',i)}</div>
   <h3 dir="ltr">${html(p.name)}</h3>
+  ${limitedBadge(p)}
   <p class="planline">${html(q[lang])}</p>
   ${price(q)}
-  <div class="buy">${p.outOfStock?wa(inquiry(),t('لإخبارك عند توفره تواصل معنا','Contact us to be notified when available'),'btn wa'):p.inquiry?wa(inquiry(),t('اسأل عن التفعيل','Ask about activation')):`<button class="btn soft" ${action('quick',id)} data-i="${i}">${copy}</button>${wa(orderMessage([[id,i]]),t('للاشتراك','Subscribe'),'btn wa wa-mini')}`}</div></div></article>`
+  <div class="buy">${p.inquiry?stockContact(p):`<button class="btn soft" ${action('quick',id)} data-i="${i}">${copy}</button>${wa(orderMessage([[id,i]]),t('للاشتراك','Subscribe'),'btn wa wa-mini')}`}</div></div></article>`
 }
 function picks(){
  const ids=[...new Set(bestSellers.filter(id=>product(id)))];
- return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const lowest=['chatgptplus','canva'].includes(p.id)?0:p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,lowest,true)}).join('')
+ return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const selected=preferredCardPlan[p.id]??p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,selected,true)}).join('')
 }
 function bundleCard(b){
- const partner=b.partners[0];
- const options=b.partners.map(id=>`<bdi dir="ltr">${product(id).name}</bdi>`).join(t(' أو ',' or '));
- const [baseId,baseIndex]=b.base;
- const duration=b.partners.length>1?t('شهر واحد','1 month'):plan(partner,0)[lang];
- const baseDuration=plan(baseId,baseIndex)[lang];
- return `<article class="bundle">
- <div class="offerCopy"><span class="saving">${t('وفّر ','Save ')+money(b.originalPrice-b.price)}</span><h3>${t(...b.name)}</h3></div>
- <div class="twins" dir="ltr" aria-hidden="true">
- <svg viewBox="0 0 184 144" fill="none"><g stroke="currentColor">
- <ellipse cx="92" cy="72" rx="88" ry="43" transform="rotate(-23 92 72)"/>
- <circle cx="92" cy="72" r="69" stroke-dasharray="2 5"/><circle cx="92" cy="72" r="58" opacity=".6"/>
- </g><g fill="currentColor"><path d="m140 13 2.5 7.5 7.5 2.5-7.5 2.5L140 33l-2.5-7.5L130 23l7.5-2.5Z"/><circle cx="32" cy="110" r="4"/><circle cx="161" cy="39" r="2.5"/></g></svg>
- ${heroLogo(baseId)}${heroLogo(partner)}<span class="pair">${icon('plus')}</span></div>
- <div class="included">
- <p>${icon('check')}<span><bdi dir="ltr">${html(product(baseId).name)}</bdi> · <span class="term">${html(baseDuration)}</span></span></p>
- <p>${icon('check')}<span>${options} <span class="term">· ${html(duration)}</span></span></p>
- </div>
- <div class="endrow">${price(b)}<button class="btn" ${action('bundle',b.id)}>${t('تفاصيل العرض','View bundle')}${icon('right')}</button></div></article>`
+ const partner=b.partners[0],featured=b.id==='canva-chat';
+ const [first,second]=offerItems(b,partner);
+ const productName=id=>`<bdi dir="ltr">${html(product(id).name)}</bdi>`;
+ const line=(names,term)=>`<div class="bundleLine">${featured?icon('check'):''}<strong>${names}</strong><small>${html(term)}</small></div>`;
+ const options=b.partners.map(productName).join(t(' أو ',' or '));
+ const duration=b.partners.length>1?t('مدة شهر','1 month'):plan(...second)[lang];
+ const title=t(...b.name);
+ const saving=`<span class="saving">${icon('tag')}${t('وفّر ','Save ')+money(b.originalPrice-b.price)}</span>`;
+ return `<article class="bundle${featured?' spotlight':''}" data-pair="${b.id}" aria-label="${html(title)}">
+  <div class="ticketArt">
+   <div class="twins" aria-hidden="true">${heroLogo(first[0])}<span class="pair">${icon('plus')}</span>${heroLogo(partner)}</div>
+   ${featured?'':saving}
+  </div>
+  <div class="bundleInfo">
+   ${featured?saving+'<h3>'+html(title)+'</h3>':''}
+   ${line(productName(first[0]),plan(...first)[lang])}
+   ${line(options,duration)}
+  </div>
+  <div class="endrow">${price(b)}<button class="btn" ${action('bundle',b.id)} aria-label="${html(t('تفاصيل العرض','View bundle')+' — '+title)}">${t('تفاصيل العرض','View bundle')}${icon('right')}</button></div>
+ </article>`
 }
 const catButtons=compact=>Object.entries(categories[lang]).map(([id,name])=>`<button ${action(compact?'filter':'browse',id)} aria-pressed="${cat===id}">${compact?'':icon(id)}${name}</button>`).join('');
 function selectBox(id,desc,choices,selected){
@@ -2407,7 +2493,7 @@ function render(){
  <section class="wrap block" id="collections"><div class="heading"><h2>${t('تصفّح حسب القسم','Browse categories')}</h2></div><div class="cats">${catButtons(false)}</div></section>
  <section class="wrap block" id="products"><div class="heading"><h2>${t('كل الاشتراكات','All subscriptions')}</h2><button class="textLink" ${action('compare')}>${icon('compare')}${t('قارن الباقات','Compare plans')}</button></div>${catalog()}</section>
  <section class="wrap block" id="offers"><div class="heading"><h2>${t('عروض وباقات','Special offers')}</h2><button class="textLink" ${action('deals')}>${t('كل الخصومات','All discounts')}</button></div>
- <div class="bundles">${bundles.map(bundleCard).join('')}</div><p class="fine">${t('كل عرض يشمل الاشتراكين حسب المدة والتفاصيل الموضحة. السعر المشطوب هو السعر المرجعي للعرض.','Each bundle includes both subscriptions with the durations and details shown. The crossed-out price is the bundle reference price.')}</p></section>
+ <div class="bundles">${bundles.map(bundleCard).join('')}</div><p class="fine">${t('السعر المشطوب هو السعر المرجعي للعرض.','The crossed-out price is the bundle reference price.')}</p></section>
  <section class="block" id="website-studio">${studioView()}</section>
  <section class="wrap block faq" id="faq"><div><h2>${t('الأسئلة الشائعة','Common questions')}</h2>${wa(general(),t('عندك سؤال تاني؟','Ask another question'),'textLink')}</div>
  <div>${questions().map(([q,a])=>`<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div></section>`;
@@ -2449,16 +2535,20 @@ function notify(message){
  area.textContent=message;area.classList.add('show');
  toastTimer=setTimeout(()=>area.classList.remove('show'),2450)
 }
-const inquiry=()=>t('أهلًا، من فضلك بلغني على واتساب عند توفر Gemini Pro مرة أخرى.','Hi, please notify me on WhatsApp when Gemini Pro becomes available again.');
+function stockContact(p){
+ const message=t('أهلًا، حابب أستفسر عن اشتراك '+p.name+'، وياريت تبلغني على واتساب لما يتوفر تاني.','Hi, I’d like to ask about '+p.name+'. Please let me know on WhatsApp when it is back in stock.');
+ return wa(message,t('للاستفسار وإخبارك عند توفره','Ask about availability & get notified'),'btn wa stockContact')
+}
+const stockStatus=p=>p.outOfStock?`<span class="stockStatus">${t('نفد المخزون','Out of stock')}</span>`:limitedBadge(p);
 function buyBtn(id,i=choices[id]){
- if(product(id).inquiry)return wa(inquiry(),t('اسأل عن التفعيل','Ask about activation'));
+ if(product(id).inquiry)return stockContact(product(id));
  const added=cart.has(id)&&choices[id]===i;
  return `<button class="btn ${added?'soft':''}" ${action(added?'cart':'add',id)} data-i="${i}">${icon(added?'check':'bag')}${added?t('افتح السلة','View cart'):t('أضف للسلة','Add to cart')}</button>`
 }
 function quick(id,i){
  const p=product(id),q=plan(id,i);
  const options=p.plans.map((v,k)=>`<button class="choice" ${action('plan',id)} data-i="${k}" aria-pressed="${i===k}"><span class="radio"></span><span>${html(v[lang])}</span>${price(v)}</button>`).join('');
- return `<div class="preview"><div class="posterbox">${posters[id]?`<img src="${posters[id]}" alt="${html(p.name)}">`:tile(id)}</div><div><b class="eyebrow">${categories[lang][p.cat]}</b><p>${html(p.description[lang])}</p></div></div>
+ return `<div class="preview"><div class="posterbox">${posters[id]?`<img src="${posters[id]}" alt="${html(p.name)}">`:tile(id)}</div><div><b class="eyebrow">${categories[lang][p.cat]}</b> ${stockStatus(p)}<p>${html(p.description[lang])}</p></div></div>
  <div class="chooser">${p.plans.length>1?`<h3>${t('اختار باقتك','Choose a plan')}</h3>${options}`:`<div class="choice fixed"><span>${html(q[lang])}</span>${price(q)}</div>`}</div>
  <div class="quickrow"><button class="utility" ${action('fav',id)} aria-pressed="${saved.has(id)}">${icon('heart')}${saved.has(id)?t('في المفضلة','Saved'):t('حفظ','Save')}</button><button class="utility" ${action('versus',id)} data-i="${i}" aria-pressed="${compare.has(id)}">${icon('compare')}${compare.has(id)?t('إزالة من المقارنة','Remove from comparison'):t('أضف للمقارنة','Compare')}</button>${compare.has(id)?`<button class="textLink" ${action('compare')}>${t('عرض المقارنة','View comparison')}</button>`:''}</div>
  ${p.inquiry?'':`<p class="fine">${icon('shield')}${(q.guarantee===false?t('الباقة دي بدون ضمان. أكّد التوفر وطريقة التفعيل على واتساب.','This plan has no guarantee. Confirm availability and activation on WhatsApp.'):t('ضمان طول المدة. أكّد التوفر وطريقة التفعيل على واتساب.','Full-term guarantee. Confirm availability and activation on WhatsApp.'))}</p>`}
@@ -2521,7 +2611,7 @@ function comparison(){
  return `<section class="column">${tile(id)}<button class="iconbtn" ${action('versus',id)} ${label(t('إزالة ','Remove ')+p.name)}>${icon('close')}</button>
  <h3 dir="ltr">${html(p.name)}</h3><span class="eyebrow">${categories[lang][p.cat]}</span>
  <div class="comparePlan">${p.plans.length===1?html(q[lang]):selectBox('cp-'+id,p.name,p.plans.map((v,i)=>[i,v[lang]]),choices[id])}${p.plans.length>1&&q[lang].length>22?`<p>${html(q[lang])}</p>`:''}</div>
- ${price(q)}<p>${html(p.description[lang])}</p>${buyBtn(id)}</section>`
+ ${price(q)}${p.outOfStock?stockStatus(p):''}<p>${html(p.description[lang])}</p>${buyBtn(id)}</section>`
  }).join('')}</div><button class="clear" ${action('clearCompare')}>${t('مسح المقارنة','Clear comparison')}</button>`:`<div class="empty">${icon('compare')}<h3>${t('ابدأ باشتراكين للمقارنة','Start with two subscriptions')}</h3><button class="btn" ${action('duo')}>ChatGPT Plus &amp; Business</button></div>`}`
 }
 function openView(kind,id='',i=choices[id]){
