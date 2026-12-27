@@ -266,10 +266,10 @@ p{color:var(--muted)}
 .cover :is(.duolingo,.claude,.datacamp).tile img{object-fit:cover}
 .sale,.saving{display:inline-block;border-radius:9px;font-size:.83rem;font-weight:700;padding:4px 10px}
 .sale{position:absolute;inset-inline-start:12px;top:12px;background:#0a2446ed;color:white}
-.stock-badge{display:inline-flex;align-self:flex-start;max-width:100%;align-items:center;gap:5px;padding:3px 7px;margin-block:6px 2px;background:#FFF3D6;color:#92400E;border:1px solid #FBD38D;border-radius:7px;font-size:.75rem;font-weight:700;line-height:1.45}
-.stock-badge:before{content:'';width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#D97706}
-[data-theme=dark] .stock-badge{background:#573D22;color:#FFD99B;border-color:#916023}
-[data-theme=dark] .stock-badge:before{background:#FBBF24}
+.stock-badge{display:inline-flex;align-self:flex-start;max-width:100%;align-items:center;gap:5px;padding:3px 7px;margin-block:6px 2px;background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD;border-radius:7px;font-size:.75rem;font-weight:700;line-height:1.45}
+.stock-badge:before{content:'';width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#7C3AED}
+[data-theme=dark] .stock-badge{background:#35245B;color:#EDE9FE;border-color:#8969CC}
+[data-theme=dark] .stock-badge:before{background:#C4B5FD}
 .toggle.fav{position:absolute;inset-inline-end:12px;top:12px;border-radius:50%;height:36px;width:36px;background:#ffffffed;color:#192d4c;box-shadow:0 2px 7px #14284910}
 .toggle .ico{width:19px;height:19px}
 .fav[aria-pressed=true],.utility[aria-pressed=true]{color:#de335f}
@@ -1162,8 +1162,8 @@ const products=[
     "accent": "#079b82",
     "plans": [
       {
-        "ar": "مدة شهر · اكونت برايفت",
-        "en": "1 month · Private account",
+        "ar": "مدة شهر · برايفت · اكونت جاهز أو تفعيل على إيميلك الشخصي",
+        "en": "1 month · Private account · Ready-made or activated on your personal email",
         "price": 600,
         "originalPrice": 750
       }
@@ -1217,7 +1217,8 @@ const products=[
       "تشات جيبيتي",
       "open ai"
     ],
-    "id": "chatgptplus"
+    "id": "chatgptplus",
+    "limitedStock": true
   },
   {
     "name": "Zoom Pro",
