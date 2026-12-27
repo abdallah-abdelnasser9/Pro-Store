@@ -491,6 +491,12 @@ dialog.menu{width:min(400px,95vw)}
 .dlgBody{padding:21px 24px 25px}
 .dlgBody p{font-size:.96rem}
 .mobilemenu a{padding-block:10px;font-size:1rem}
+.gptFeatures{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink)}
+.gptFeatures h3{margin:0 0 12px;font-size:1rem}
+.gptFeatures ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px 18px;list-style:none;padding:0;margin:0}
+.gptFeatures li{display:flex;align-items:flex-start;gap:8px;line-height:1.6;font-size:.9rem}
+.gptFeatures li::before{content:'✓';display:grid;place-items:center;flex:0 0 19px;height:19px;margin-top:2px;background:var(--tone);color:var(--accent);border-radius:50%;font-weight:800}
+.gptFeatures small{display:block;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);line-height:1.6}
 .preview{display:flex;align-items:center;gap:16px}
 .posterbox{width:32%;flex-shrink:0;overflow:hidden;border-radius:14px}
 .posterbox img{max-height:128px;object-fit:contain;margin:auto;border-radius:14px}
@@ -2242,7 +2248,7 @@ const readSet=key=>{
 const cart=readSet('cart-v1'), saved=readSet('saved-v1'), compare=readSet('compare-v1');
 for(const id of cart)if(product(id).inquiry)cart.delete(id);
 const old=read('plan-choice-v1',{});
-const choices=Object.fromEntries(products.map(p=>[p.id,Number.isInteger(old[p.name])&&p.plans[old[p.name]]?old[p.name]:0]));
+const choices=Object.fromEntries(products.map(p=>[p.id,Number.isInteger(old[p.name])&&p.plans[old[p.name]]?old[p.name]:(p.id==='windowspro'?1:0)]));
 const plan=(id,i=choices[id])=>product(id).plans[i];
 const discount=q=>q.originalPrice>q.price?Math.floor(100*(q.originalPrice-q.price)/q.originalPrice):0;
 const regular=q=>q.originalPrice>q.price?q.originalPrice:q.price;
@@ -2316,7 +2322,7 @@ function results(){
   });
   if(!eligible.length)continue;
   const fallback=eligible.reduce((a,b)=>p.plans[a].price<=p.plans[b].price?a:b);
-  const preferred=preferredCardPlan[p.id];
+  const preferred=p.id==='windowspro'?choices[p.id]:preferredCardPlan[p.id];
    const i=eligible.includes(preferred)?preferred:fallback;
   rows.push({p,i,q:p.plans[i]});
  }
@@ -2678,10 +2684,23 @@ function buyBtn(id,i=choices[id]){
  const added=cart.has(id)&&choices[id]===i;
  return `<button class="btn ${added?'soft':''}" ${action(added?'cart':'add',id)} data-i="${i}">${icon(added?'check':'bag')}${added?t('افتح السلة','View cart'):t('أضف للسلة','Add to cart')}</button>`
 }
+function gptFeatures(id){
+ if(!['chatgptbusiness','chatgptplus'].includes(id)) return '';
+ const features=[
+  t('الوصول إلى نماذج GPT المتقدمة','Access to advanced GPT models'),
+  t('تحليل المسائل المعقدة وحلّها خطوة بخطوة','Advanced reasoning for complex problems'),
+  t('إنشاء الصور وتحليل الملفات','Image generation and file analysis'),
+  t('كتابة الأكواد ومراجعتها باستخدام Codex','Code generation and review with Codex'),
+  t('البحث المتعمق مع توثيق المصادر عبر Deep Research','In-depth reports with sources using Deep Research'),
+  t('حدود استخدام أعلى من الخطة المجانية','Higher usage limits than the free plan')
+ ];
+ return `<section class="gptFeatures"><h3>${t('مزايا الاشتراك','Plan highlights')}</h3><ul>${features.map(text=>`<li><span>${html(text)}</span></li>`).join('')}</ul><small>${t('تختلف حدود الاستخدام حسب الخطة. للاستفسار عن توافر','Usage limits vary by plan. To check availability of')} <bdi dir="ltr">GPT-6.3 Astra</bdi>${t('، تواصل معنا قبل الاشتراك.',', contact us before subscribing.')}</small></section>`
+}
 function quick(id,i){
  const p=product(id),q=plan(id,i);
  const options=p.plans.map((v,k)=>`<button class="choice" ${action('plan',id)} data-i="${k}" aria-pressed="${i===k}"><span class="radio"></span><span>${html(v[lang])}</span>${price(v)}</button>`).join('');
  return `<div class="preview"><div class="posterbox" data-product="${id}">${id==='windowspro' ? `<img style="object-fit:contain" src="${Number(i)===1?posters.windows11pro:posters.windowspro}" alt="${html(q[lang])}">` : posters[id]?`<img src="${posters[id]}" alt="${html(p.name)}">`:tile(id)}</div><div><b class="eyebrow">${categories[lang][p.cat]}</b> ${stockStatus(p)}<p>${html(p.description[lang])}</p></div></div>
+ ${gptFeatures(id)}
  <div class="chooser">${p.plans.length>1?`<h3>${t('اختار باقتك','Choose a plan')}</h3>${options}`:`<div class="choice fixed"><span>${html(q[lang])}</span>${price(q)}</div>`}</div>
  <div class="quickrow"><button class="utility" ${action('fav',id)} aria-pressed="${saved.has(id)}">${icon('heart')}${saved.has(id)?t('في المفضلة','Saved'):t('حفظ','Save')}</button><button class="utility" ${action('versus',id)} data-i="${i}" aria-pressed="${compare.has(id)}">${icon('compare')}${compare.has(id)?t('إزالة من المقارنة','Remove from comparison'):t('أضف للمقارنة','Compare')}</button>${compare.has(id)?`<button class="textLink" ${action('compare')}>${t('عرض المقارنة','View comparison')}</button>`:''}</div>
  ${p.inquiry?'':`<p class="fine">${icon('shield')}${(q.guarantee===false?t('الباقة دي بدون ضمان. أكّد التوفر وطريقة التفعيل على واتساب.','This plan has no guarantee. Confirm availability and activation on WhatsApp.'):t('ضمان طول المدة. أكّد التوفر وطريقة التفعيل على واتساب.','Full-term guarantee. Confirm availability and activation on WhatsApp.'))}</p>`}
