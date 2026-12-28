@@ -505,7 +505,6 @@ dialog.menu{width:min(400px,95vw)}
 .gptFeatures ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px 18px;list-style:none;padding:0;margin:0}
 .gptFeatures li{display:flex;align-items:flex-start;gap:8px;line-height:1.6;font-size:.9rem}
 .gptFeatures li::before{content:'✓';display:grid;place-items:center;flex:0 0 19px;height:19px;margin-top:2px;background:var(--tone);color:var(--accent);border-radius:50%;font-weight:800}
-.gptFeatures small{display:block;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);line-height:1.6}
 .preview{display:flex;align-items:center;gap:16px}
 .posterbox{width:32%;flex-shrink:0;overflow:hidden;border-radius:14px}
 .posterbox img{max-height:128px;object-fit:contain;margin:auto;border-radius:14px}
@@ -2708,7 +2707,7 @@ function gptFeatures(id){
   t('البحث المتعمق مع توثيق المصادر عبر Deep Research','In-depth reports with sources using Deep Research'),
   t('حدود استخدام أعلى من الخطة المجانية','Higher usage limits than the free plan')
  ];
- return `<section class="gptFeatures"><h3>${t('مزايا الاشتراك','Plan highlights')}</h3><ul>${features.map(text=>`<li><span>${html(text)}</span></li>`).join('')}</ul><small>${t('تختلف حدود الاستخدام حسب الخطة. للاستفسار عن توافر','Usage limits vary by plan. To check availability of')} <bdi dir="ltr">GPT-6.3 Astra</bdi>${t('، تواصل معنا قبل الاشتراك.',', contact us before subscribing.')}</small></section>`
+ return `<section class="gptFeatures"><h3>${t('مزايا الاشتراك','Plan highlights')}</h3><ul>${features.map(text=>`<li><span>${html(text)}</span></li>`).join('')}</ul></section>`
 }
 function quick(id,i){
  const p=product(id),q=plan(id,i);
