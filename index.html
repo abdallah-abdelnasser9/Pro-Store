@@ -315,11 +315,10 @@ p{color:var(--muted)}
 }
 #offers{scroll-margin-top:18px}
 /* Royal Blue offer tickets */
-.bundles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bundles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .bundle{--edge:20px;--start:#c3d6ff;--end:#99dcef;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 18px #0e30700a}
 .bundle[data-pair="canva-med"]{--start:#dbd5ff;--end:#adede1}
 .bundle[data-pair="office-canva"]{--start:#a9dafd;--end:#d5c6ff}
-.bundle[data-pair="chatgpt-uptodate"]{--start:#a1e4d7;--end:#d2efba}
 .bundle[data-pair="office-uptodate"]{--start:#bee5ff;--end:#9edfd6}
 .bundle[data-pair="coursera-uptodate"]{--start:#c0cced;--end:#9edbd5}
 .bundle[data-pair="autodesk-canva"]{--start:#b7c6ff;--end:#efcaf9}
@@ -382,7 +381,7 @@ p{color:var(--muted)}
 .cartOffer bdi{font-weight:600;color:var(--ink)}
 #offers .fine{margin:14px 0 0}
 @media(max-width:1100px){
- .bundles{gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bundles{gap:15px}
  .spotlight .twins{gap:12px}
  .spotlight .twins .tile{width:68px}
  .spotlight .bundleLine strong{font-size:.88rem;overflow-wrap:normal}
@@ -1183,8 +1182,7 @@ const products=[
       {
         "ar": "مدة شهر · برايفت · اكونت جاهز أو تفعيل على إيميلك الشخصي",
         "en": "1 month · Private account · Ready-made or activated on your personal email",
-        "price": 650,
-        "originalPrice": 750
+        "price": 650
       }
     ],
     "description": {
@@ -1209,8 +1207,7 @@ const products=[
       {
         "ar": "مدة شهر · حساب خاص",
         "en": "1 month · Private account",
-        "price": 550,
-        "originalPrice": 600
+        "price": 700
       },
       {
         "ar": "مدة شهر · مشترك بين 4 أفراد · السعر للفرد",
@@ -2232,10 +2229,8 @@ const bestSellers = [];
 const featured = ['uptodate','canva','chatgptbusiness','autodesk'];
 // These are fixed promotional prices for each pair, independent of standalone plan prices.
 const bundles = [
- {id:'canva-chat',name:['باقة التصميم والذكاء الاصطناعي','Design & AI'],price:750,originalPrice:950,base:['canva',0],partners:['chatgptbusiness','chatgptplus']},
  {id:'canva-med',name:['باقة التصميم والطب','Design & medicine'],price:750,originalPrice:950,base:['canva',0],partners:['uptodate']},
  {id:'office-canva',name:['عرض Microsoft Office + Canva Pro','Microsoft Office + Canva Pro Offer'],price:400,originalPrice:500,base:['canva',2],partners:['microsoft365']},
- {id:'chatgpt-uptodate',name:['عرض ChatGPT Plus + UpToDate','ChatGPT Plus + UpToDate Offer'],price:1000,originalPrice:1150,base:['chatgptplus',0],partners:['uptodate']},
  {id:'office-uptodate',name:['عرض Microsoft Office + UpToDate','Microsoft Office + UpToDate Offer'],price:700,originalPrice:850,base:['microsoft365',0],partners:['uptodate']},
  {id:'coursera-uptodate',name:['عرض Coursera + UpToDate','Coursera + UpToDate Offer'],price:1150,originalPrice:1300,base:['coursera',1],partners:['uptodate']},
  {id:'autodesk-canva',name:['عرض Autodesk + Canva Pro','Autodesk + Canva Pro Offer'],price:400,originalPrice:500,base:['autodesk',0],partners:['canva'],partnerPlan:2}
@@ -2497,7 +2492,7 @@ function picks(){
  return (ids.length?ids:featured).slice(0,4).map(id=>{const p=product(id);const selected=preferredCardPlan[p.id]??p.plans.reduce((a,q,i)=>q.price<p.plans[a].price?i:a,0);return card(p,selected,true)}).join('')
 }
 function bundleCard(b){
- const partner=b.partners[0],featured=b.id==='canva-chat';
+ const partner=b.partners[0],featured=b===bundles[0];
  const [first,second]=offerItems(b,partner);
  const productName=id=>`<bdi dir="ltr">${html(product(id).name)}</bdi>`;
  const line=(names,term)=>`<div class="bundleLine">${featured?icon('check'):''}<strong>${names}</strong><small>${html(term)}</small></div>`;
@@ -2636,7 +2631,7 @@ function render(){
  document.title='Pro Store | '+t('اشتراكات رقمية بالجنيه المصري','Digital subscriptions in Egypt');
  $('main').innerHTML=`
  <section class="hero"><div class="wrap intro"><div class="copy">
- ${facebookLink(t('تابعنا على فيسبوك','Follow us on Facebook'))}
+ ${facebookLink(`<span dir="ltr">Pro Store | ${t('الصفحة الرسمية','Official Page')}</span>`)}
  <h1>${t('اشتراكاتك المفضلة','Your favorite tools,')}<br><span>${t('في مكان واحد.','all in one place.')}</span></h1>
  <p><span>${t('من أول فكرة لآخر لمسة، هتلاقي الأدوات اللي تساعدك تنجز وتبدع.','From first idea to finishing touch, find the tools to bring your work to life.')}</span> ${t('اختار اشتراكك واطلبه على واتساب.','Choose a subscription and order on WhatsApp.')}</p>
  <div class="heroBtns"><a href="#products" class="btn mint">${icon('grid')}${t('تصفّح الاشتراكات','Browse plans')}</a>${wa(general(),t('كلّمنا على واتساب','WhatsApp us'),'btn glass')}</div>
