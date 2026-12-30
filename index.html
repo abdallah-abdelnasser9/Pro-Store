@@ -1210,9 +1210,9 @@ const products=[
     "accent": "#20bf9e",
     "plans": [
       {
-        "ar": "مدة شهر · برايفت",
-        "en": "1 month · Private account",
-        "price": 600
+        "ar": "مدة شهر · حساب مشترك",
+        "en": "1 month · Shared account",
+        "price": 300
       }
     ],
     "description": {
@@ -2358,7 +2358,6 @@ function results(){
   if(cat!=='all'&&p.cat!==cat)continue;
   const fields=index.get(p.id);
   if(text&&!fields.some(s=>s.includes(text))&&!words.every(w=>fields.some(s=>s.includes(w))))continue;
-  // ChatGPT Plus always advertises its private-account option on the product card.
   // The preferred plan takes priority; otherwise show the lowest eligible price.
   const cardPlanIndexes=p.id==='chatgptplus'?[0]:p.plans.map((q,i)=>i);
   const eligible=cardPlanIndexes.filter(i=>{
