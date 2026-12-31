@@ -264,7 +264,7 @@ p{color:var(--muted)}
 .ripple{position:absolute;width:100%;height:100%;inset:0;color:#ffffff72}
 .cover .tile{width:30%;transform:translateY(-4%);transition:transform .2s}
 .cover .tile:has(.poster){width:55%;aspect-ratio:1.69;border-radius:13px;--depth:2px;--rim:#ffffff90;--side:#75879d}
-.cover .tile.googleflowultra:has(.poster){aspect-ratio:4/3}
+:is(#picks,#grid) .cover .tile.googleflowultra{position:absolute;bottom:5px;margin:0;aspect-ratio:4/3;height:calc(100% - 42px);width:auto}
 .cover .tile:has(.poster) img{object-fit:contain;background:#fff}
 .cover :is(.uptodate,.autodesk,.microsoft365,.microsoftcopilot,.grammarly,.adobecreativecloud,.notion,.primevideo,.supergrok,.grokpremium,.gammaai,.lovable,.elevenlabs,.nordvpn,.kaspersky,.manusai).tile img{object-fit:cover}
 .cover :is(.grokpremium,.notionbusiness,.zoom,.duolingo,.ilovepdf,.claude,.adobeexpress,.coursera,.quillbot,.acrobat2020,.datacamp,.scribd,.iptv,.idm).tile:has(.poster){width:31%;aspect-ratio:1;border-radius:22%}
@@ -512,6 +512,7 @@ dialog.menu{width:min(400px,95vw)}
 .eyebrow{font-weight:700;color:var(--accent);font-size:.88rem}
 .chooser{margin-top:19px;display:grid;gap:8px}
 .chooser h3{font-size:1rem}
+.choice .plan-label{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
 .choice{display:flex;text-align:start;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.93rem;line-height:1.55}
 .radio{width:17px;height:17px;border-radius:50%;border:1px solid var(--muted);flex:none}
 .choice[aria-pressed=true] .radio{border:5px solid var(--accent)}
@@ -1180,14 +1181,9 @@ const products=[
     "accent": "#079b82",
     "plans": [
       {
-        "ar": "مدة شهر · برايفت على إيميلك",
-        "en": "1 month · Private account on your email",
-        "price": 650
-      },
-      {
-        "ar": "مدة شهر · أكاونت جاهز برايفت",
-        "en": "1 month · Ready-made private account",
-        "price": 600
+        "ar": "مدة شهر · برايفت",
+        "en": "1 month · Private account",
+        "price": 550
       }
     ],
     "description": {
@@ -1212,7 +1208,7 @@ const products=[
       {
         "ar": "مدة شهر · برايفت",
         "en": "1 month · Private account",
-        "price": 600
+        "price": 550
       },
       {
         "ar": "مدة شهر · حساب مشترك",
@@ -1236,34 +1232,29 @@ const products=[
     "limitedStock": true
   },
   {
-    "name": "Zoom Pro",
-    "cat": "productivity",
-    "accent": "#4c9cff",
+    "name": "Gemini Plus",
+    "cat": "ai",
+    "accent": "#9c75ff",
     "plans": [
       {
-        "ar": "مدة شهر",
-        "en": "1 month",
-        "price": 400
-      },
-      {
-        "ar": "3 شهور",
-        "en": "3 months",
-        "price": 900
-      },
-      {
-        "ar": "6 شهور",
-        "en": "6 months",
-        "price": 1600
+        "ar": "مدة سنة · دعوة على إيميلك الشخصي",
+        "en": "1 year · Invitation to your personal email",
+        "price": 450
       }
     ],
     "description": {
-      "ar": "مكالمات واجتماعات فيديو للعمل، التعليم، والتعاون عن بُعد.",
-      "en": "Video meetings and collaboration tools for work and learning."
+      "ar": "Gemini 4 Hydrogen بضعف حدود الاستخدام، وإنشاء الصور والفيديوهات مع 200 وحدة Google Flow.\n☁️ مساحة تخزين 400GB، مع Gemini Notebook.",
+      "en": "Gemini 4 Hydrogen with double the usage limits, plus image and video generation with 200 Google Flow credits.\n☁️ 400GB of storage and Gemini Notebook."
     },
     "aliases": [
-      "زوم برو"
+      "جيميني بلس",
+      "جيميناي بلس",
+      "جمني",
+      "جيمناي",
+      "جوجل اي اي بلس",
+      "google ai plus"
     ],
-    "id": "zoom"
+    "id": "geminiplus"
   },
   {
     "name": "Microsoft 365",
@@ -1304,7 +1295,9 @@ const products=[
       {
         "ar": "شهر • 45,000 Credits",
         "en": "1 month • 45,000 Credits",
-        "price": 600
+        "price": 450,
+        "originalPrice": 700,
+        "popular": true
       }
     ],
     "description": {
@@ -1318,39 +1311,54 @@ const products=[
       "veo 3 ultra",
       "45000"
     ],
-    "id": "googleflowultra"
+    "id": "googleflowultra",
+    "limitedStock": true
   },
   {
-    "name": "Autodesk",
-    "cat": "software",
-    "accent": "#ffbe64",
+    "name": "Claude",
+    "cat": "ai",
+    "accent": "#f2a27f",
     "plans": [
       {
-        "ar": "مدة سنة · على إيميلك الشخصي",
-        "en": "1 year · On your personal email",
-        "price": 300,
-        "originalPrice": 400
+        "ar": "اكونت مشترك 3 أفراد · مدة شهر · سعر الفرد",
+        "en": "Shared account · 3 people · 1 month · per person",
+        "price": 700
       },
       {
-        "ar": "3 سنين",
-        "en": "3 years",
-        "price": 600,
-        "originalPrice": 700
+        "ar": "اكونت مشترك فردين · مدة شهر · سعر الفرد",
+        "en": "Shared account · 2 people · 1 month · per person",
+        "price": 1000
+      },
+      {
+        "ar": "اكونت برايفت · مدة شهر",
+        "en": "Private account · 1 month",
+        "price": 1600
+      },
+      {
+        "ar": "Claude API · باقة 100 دولار · مدة شهر",
+        "en": "Claude API · 100 USD package · 1 month",
+        "price": 350,
+        "originalPrice": 550,
+        "popular": true
+      },
+      {
+        "ar": "Claude API · باقة 500 دولار · مدة شهر",
+        "en": "Claude API · 500 USD package · 1 month",
+        "price": 750,
+        "originalPrice": 900
       }
     ],
     "description": {
-      "ar": "حلول احترافية للتصميم والهندسة والنمذجة ثلاثية الأبعاد.",
-      "en": "Professional software for design, engineering, and 3D modeling."
+      "ar": "مساعد ذكاء اصطناعي للكتابة والتحليل والبحث وتنظيم الأفكار.",
+      "en": "AI assistance for writing, analysis, research, and thoughtful work."
     },
     "aliases": [
-      "اوتوديسك",
-      "اوتو ديسك",
-      "اوتوكاد",
-      "ريفيت",
-      "autocad",
-      "revit"
+      "كلود",
+      "كلاود",
+      "انثروبيك",
+      "anthropic"
     ],
-    "id": "autodesk"
+    "id": "claude"
   },
   {
     "name": "Duolingo Super",
@@ -1444,29 +1452,34 @@ const products=[
     "id": "coursera"
   },
   {
-    "name": "Gemini Plus",
-    "cat": "ai",
-    "accent": "#9c75ff",
+    "name": "Zoom Pro",
+    "cat": "productivity",
+    "accent": "#4c9cff",
     "plans": [
       {
-        "ar": "مدة سنة · دعوة على إيميلك الشخصي",
-        "en": "1 year · Invitation to your personal email",
-        "price": 450
+        "ar": "مدة شهر",
+        "en": "1 month",
+        "price": 400
+      },
+      {
+        "ar": "3 شهور",
+        "en": "3 months",
+        "price": 900
+      },
+      {
+        "ar": "6 شهور",
+        "en": "6 months",
+        "price": 1600
       }
     ],
     "description": {
-      "ar": "Gemini 4 Hydrogen بضعف حدود الاستخدام، وإنشاء الصور والفيديوهات مع 200 وحدة Google Flow.\n☁️ مساحة تخزين 400GB، مع Gemini Notebook.",
-      "en": "Gemini 4 Hydrogen with double the usage limits, plus image and video generation with 200 Google Flow credits.\n☁️ 400GB of storage and Gemini Notebook."
+      "ar": "مكالمات واجتماعات فيديو للعمل، التعليم، والتعاون عن بُعد.",
+      "en": "Video meetings and collaboration tools for work and learning."
     },
     "aliases": [
-      "جيميني بلس",
-      "جيميناي بلس",
-      "جمني",
-      "جيمناي",
-      "جوجل اي اي بلس",
-      "google ai plus"
+      "زوم برو"
     ],
-    "id": "geminiplus"
+    "id": "zoom"
   },
   {
     "name": "Windows",
@@ -1552,47 +1565,36 @@ const products=[
     "id": "capcut"
   },
   {
-    "name": "Claude",
-    "cat": "ai",
-    "accent": "#f2a27f",
+    "name": "Autodesk",
+    "cat": "software",
+    "accent": "#ffbe64",
     "plans": [
       {
-        "ar": "اكونت مشترك 3 أفراد · مدة شهر · سعر الفرد",
-        "en": "Shared account · 3 people · 1 month · per person",
-        "price": 700
+        "ar": "مدة سنة · على إيميلك الشخصي",
+        "en": "1 year · On your personal email",
+        "price": 300,
+        "originalPrice": 400
       },
       {
-        "ar": "اكونت مشترك فردين · مدة شهر · سعر الفرد",
-        "en": "Shared account · 2 people · 1 month · per person",
-        "price": 1000
-      },
-      {
-        "ar": "اكونت برايفت · مدة شهر",
-        "en": "Private account · 1 month",
-        "price": 1600
-      },
-      {
-        "ar": "Claude API · باقة 100 دولار · مدة شهر",
-        "en": "Claude API · 100 USD package · 1 month",
-        "price": 350
-      },
-      {
-        "ar": "Claude API · باقة 500 دولار · مدة شهر",
-        "en": "Claude API · 500 USD package · 1 month",
-        "price": 750
+        "ar": "3 سنين",
+        "en": "3 years",
+        "price": 600,
+        "originalPrice": 700
       }
     ],
     "description": {
-      "ar": "مساعد ذكاء اصطناعي للكتابة والتحليل والبحث وتنظيم الأفكار.",
-      "en": "AI assistance for writing, analysis, research, and thoughtful work."
+      "ar": "حلول احترافية للتصميم والهندسة والنمذجة ثلاثية الأبعاد.",
+      "en": "Professional software for design, engineering, and 3D modeling."
     },
     "aliases": [
-      "كلود",
-      "كلاود",
-      "انثروبيك",
-      "anthropic"
+      "اوتوديسك",
+      "اوتو ديسك",
+      "اوتوكاد",
+      "ريفيت",
+      "autocad",
+      "revit"
     ],
-    "id": "claude"
+    "id": "autodesk"
   },
   {
     "name": "LinkedIn Premium",
@@ -2268,7 +2270,7 @@ const posters={"googleflowultra":"data:image/webp;base64,UklGRioqAwBXRUJQVlA4IB4
 <script>
 // The featured list is editorial. Populate bestSellers with confirmed product IDs in sales order.
 const bestSellers = [];
-const featured = ['uptodate','canva','chatgptbusiness','autodesk'];
+const featured = ['uptodate','canva','chatgptbusiness','googleflowultra'];
 // These are fixed promotional prices for each pair, independent of standalone plan prices.
 const bundles = [
  {id:'canva-med',name:['باقة التصميم والطب','Design & medicine'],price:750,originalPrice:950,base:['canva',0],partners:['uptodate']},
@@ -2457,7 +2459,7 @@ function cover(p,isPick=false){
 }
 const heroBrands=['uptodate','zoom','canva','geminiplus','microsoft365','claude','chatgptplus'];
 function heroLogo(id){
- if(icons[id])return tile(id);
+ if(icons[id]||id==='googleflowultra')return tile(id);
  const source=id==='uptodate'?posters.uptodatefloating:posters[id];
  return `<span class="tile ${id}"><img src="${source}" alt="" decoding="sync"></span>`
 }
@@ -2512,7 +2514,8 @@ function toggle(id,which,i=choices[id]){
  return `<button class="toggle ${which}" ${action(which,id)} data-i="${i}" aria-pressed="${on}" ${label(copy+' '+product(id).name)}>${icon(fav?'heart':'compare')}</button>`
 }
 const popularIds=new Set(['uptodate','chatgptplus','chatgptbusiness','canva','microsoft365','zoom','coursera']);
-const popularBadge=id=>popularIds.has(id)?`<span class="popular">${icon('popularTrend')}${t('الأكثر طلبًا','Popular')}</span>`:'';
+const popularBadge=()=>`<span class="popular">${icon('popularTrend')}${t('الأكثر طلبًا','Popular')}</span>`;
+const planLabel=q=>q.popular?`<span class="plan-label">${popularBadge()}<span>${html(q[lang])}</span></span>`:`<span>${html(q[lang])}</span>`;
 const limitedBadge=p=>p.limitedStock&&!p.outOfStock?`<span class="stock-badge">${t('متاح حتى نفاد الكمية','Available while stock lasts')}</span>`:'';
 function card(p,i=choices[p.id],isPick=false){
  const id=p.id,q=p.plans[i],off=discount(q),inCart=cart.has(id)&&choices[id]===i;
@@ -2521,7 +2524,7 @@ function card(p,i=choices[p.id],isPick=false){
  return `<article class="card" data-product="${id}">
   <div class="visual">${cover(p,isPick)}${badge?`<span class="sale${p.outOfStock?' unavailable':''}">${badge}</span>`:''}</div>
   ${toggle(id,'fav')}
-  <div class="details"><div class="ident"><span class="card-meta"><span>${categories[lang][p.cat]}</span>${popularBadge(id)}</span>${toggle(id,'versus',i)}</div>
+  <div class="details"><div class="ident"><span class="card-meta"><span>${categories[lang][p.cat]}</span>${popularIds.has(id)||q.popular?popularBadge():''}</span>${toggle(id,'versus',i)}</div>
   <h3 dir="ltr">${html(p.name)}</h3>
   ${limitedBadge(p)}
   <p class="planline">${html(q[lang])}</p>
@@ -2753,10 +2756,10 @@ function gptFeatures(id){
 }
 function quick(id,i){
  const p=product(id),q=plan(id,i);
- const options=p.plans.map((v,k)=>`<button class="choice" ${action('plan',id)} data-i="${k}" aria-pressed="${i===k}"><span class="radio"></span><span>${html(v[lang])}</span>${price(v)}</button>`).join('');
+ const options=p.plans.map((v,k)=>`<button class="choice" ${action('plan',id)} data-i="${k}" aria-pressed="${i===k}"><span class="radio"></span>${planLabel(v)}${price(v)}</button>`).join('');
  return `<div class="preview"><div class="posterbox" data-product="${id}">${id==='windowspro' ? `<img style="object-fit:contain" src="${Number(i)===1?posters.windows11pro:posters.windowspro}" alt="${html(q[lang])}">` : posters[id]?`<img src="${posters[id]}" alt="${html(p.name)}">`:tile(id)}</div><div><b class="eyebrow">${categories[lang][p.cat]}</b> ${stockStatus(p)}<p>${html(p.description[lang])}</p></div></div>
  ${gptFeatures(id)}
- <div class="chooser">${p.plans.length>1?`<h3>${t('اختار باقتك','Choose a plan')}</h3>${options}`:`<div class="choice fixed"><span>${html(q[lang])}</span>${price(q)}</div>`}</div>
+ <div class="chooser">${p.plans.length>1?`<h3>${t('اختار باقتك','Choose a plan')}</h3>${options}`:`<div class="choice fixed">${planLabel(q)}${price(q)}</div>`}</div>
  <div class="quickrow"><button class="utility" ${action('fav',id)} aria-pressed="${saved.has(id)}">${icon('heart')}${saved.has(id)?t('في المفضلة','Saved'):t('حفظ','Save')}</button><button class="utility" ${action('versus',id)} data-i="${i}" aria-pressed="${compare.has(id)}">${icon('compare')}${compare.has(id)?t('إزالة من المقارنة','Remove from comparison'):t('أضف للمقارنة','Compare')}</button>${compare.has(id)?`<button class="textLink" ${action('compare')}>${t('عرض المقارنة','View comparison')}</button>`:''}</div>
  ${p.inquiry?'':`<p class="fine">${icon('shield')}${(q.guarantee===false?t('الباقة دي بدون ضمان. أكّد التوفر وطريقة التفعيل على واتساب.','This plan has no guarantee. Confirm availability and activation on WhatsApp.'):t('ضمان طول المدة. أكّد التوفر وطريقة التفعيل على واتساب.','Full-term guarantee. Confirm availability and activation on WhatsApp.'))}</p>`}
  <div class="dlgActions">${buyBtn(id,i)}${p.inquiry?'':wa(orderMessage([[id,i]]),t('اطلب على واتساب','Order on WhatsApp'))}</div>`
